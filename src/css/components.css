@@ -1,0 +1,902 @@
+/**
+ * @fileoverview Interactive component styles and state variants inside `@layer components`.
+ * Implements the hairline 3×3 board, inline score pills, 3-mode switch, online room panel,
+ * status pill, rematch banner, circular icon buttons, toggles, swatches, and FAQ accordion.
+ */
+
+@layer components {
+  /* ── Brand ─────────────────────────────────────────────────────────────── */
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    border-radius: var(--radius-sm);
+    color: var(--color-on-surface);
+  }
+
+  .brand-link__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    transition: background-color var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .brand-link__text {
+    font-family: var(--font-headline);
+    font-size: var(--text-title-md);
+    line-height: var(--leading-title-md);
+    font-weight: 600;
+  }
+
+  /* ── Navigation Links ──────────────────────────────────────────────────── */
+  .nav-link {
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    color: var(--color-on-surface-variant);
+    transition:
+      background-color var(--duration-tile-press) var(--ease-tile-press),
+      color var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .nav-link:hover {
+    color: var(--color-on-surface);
+    background-color: var(--color-surface-container-low);
+  }
+
+  .nav-link[aria-current="page"],
+  .nav-link.is-active {
+    background-color: var(--color-surface-container-low);
+    color: var(--color-primary);
+  }
+
+  .mobile-nav__link {
+    display: block;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    color: var(--color-on-surface-variant);
+    transition:
+      background-color var(--duration-tile-press) var(--ease-tile-press),
+      color var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .mobile-nav__link:hover {
+    background-color: var(--color-surface-container-low);
+    color: var(--color-on-surface);
+  }
+
+  .mobile-nav__link[aria-current="page"],
+  .mobile-nav__link.is-active {
+    background-color: var(--color-surface-container-low);
+    color: var(--color-primary);
+  }
+
+  .footer-link {
+    color: var(--color-on-surface-variant);
+    transition: color var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .footer-link:hover {
+    color: var(--color-on-surface);
+  }
+
+  /* ── Circular & Pill Buttons ───────────────────────────────────────────── */
+  .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-container-low);
+    color: var(--color-on-surface);
+    border: 1px solid var(--color-outline-variant);
+    transition:
+      background-color var(--duration-tile-press) var(--ease-tile-press),
+      transform var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .btn-icon:hover {
+    background-color: var(--color-surface-container);
+  }
+
+  .btn-icon:active {
+    transform: scale(0.95);
+  }
+
+  .btn-icon--sm {
+    width: 36px;
+    height: 36px;
+  }
+
+  .btn-action-primary,
+  .btn-action-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(40px, 6dvh, 48px);
+    height: clamp(40px, 6dvh, 48px);
+    border-radius: var(--radius-full);
+    transition:
+      background-color var(--duration-tile-press) var(--ease-tile-press),
+      opacity var(--duration-tile-press) var(--ease-tile-press),
+      transform var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .btn-action-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .btn-action-primary:hover {
+    opacity: 0.94;
+  }
+
+  .btn-action-primary:active {
+    transform: scale(0.95);
+  }
+
+  .btn-action-secondary {
+    background-color: var(--color-surface-container-low);
+    color: var(--color-on-surface);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .btn-action-secondary:hover {
+    background-color: var(--color-surface-container);
+  }
+
+  .btn-action-secondary:active {
+    transform: scale(0.95);
+  }
+
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    flex-shrink: 0;
+    transition:
+      background-color var(--duration-tile-press) var(--ease-tile-press),
+      opacity var(--duration-tile-press) var(--ease-tile-press),
+      transform var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .btn-pill:active {
+    transform: scale(0.95);
+  }
+
+  .btn-pill:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-pill--primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .btn-pill--primary:hover {
+    opacity: 0.94;
+  }
+
+  .btn-pill--secondary {
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .btn-pill--secondary:hover {
+    background-color: var(--color-surface-container-high);
+  }
+
+  .btn-pill--compact {
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .btn-pill--block {
+    margin-top: auto;
+    width: 100%;
+    padding: var(--space-sm) var(--space-lg);
+    background-color: var(--color-surface-container-low);
+    color: var(--color-on-surface);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .btn-pill--block:hover {
+    background-color: var(--color-surface-container);
+  }
+
+  .btn-join {
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface);
+    border: 1px solid var(--color-outline-variant);
+    font-weight: 500;
+    flex-shrink: 0;
+    transition:
+      background-color var(--duration-tile-press) var(--ease-tile-press),
+      transform var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .btn-join:hover {
+    background-color: var(--color-surface-container-high);
+  }
+
+  .btn-join:active {
+    transform: scale(0.95);
+  }
+
+  /* ── Compact Scoreboard Pills ──────────────────────────────────────────── */
+  .scoreboard {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .score-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+    transition:
+      border-color var(--duration-tile-press) var(--ease-tile-press),
+      background-color var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .score-pill__count {
+    font-family: var(--font-display);
+    font-size: var(--text-title-md);
+    line-height: var(--leading-title-md);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .score-pill--x {
+    color: var(--color-primary);
+  }
+
+  .score-pill--draw {
+    color: var(--color-on-surface-variant);
+  }
+
+  .score-pill--draw .score-pill__count {
+    color: var(--color-on-surface);
+  }
+
+  .score-pill--o {
+    color: var(--color-secondary);
+  }
+
+  .score-pill--x[data-active="true"] {
+    border: 2px solid var(--color-primary);
+  }
+
+  .score-pill--o[data-active="true"] {
+    border: 2px solid var(--color-secondary);
+  }
+
+  /* ── Mode Switch (Icon-Only Segmented Pill) ────────────────────────────── */
+  .mode-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-xs);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+    flex-shrink: 0;
+  }
+
+  .mode-switch__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 28px;
+    border-radius: var(--radius-full);
+    color: var(--color-on-surface-variant);
+    transition:
+      background-color var(--duration-tile-press) var(--ease-tile-press),
+      color var(--duration-tile-press) var(--ease-tile-press),
+      box-shadow var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .mode-switch__btn:hover {
+    color: var(--color-on-surface);
+  }
+
+  .mode-switch__btn[aria-pressed="true"] {
+    background-color: var(--color-seg-active-bg);
+    color: var(--color-on-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ── Online Room Panel ─────────────────────────────────────────────────── */
+  .online-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .online-panel__lobby {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .online-panel__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  .online-panel__join-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .online-host-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container-lowest);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .online-host-box__meta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .online-host-box__code {
+    font-family: var(--font-display);
+    font-size: var(--text-title-md);
+    line-height: var(--leading-title-md);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--color-primary);
+  }
+
+  .online-connected {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  .online-connected__info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+
+  .online-connected__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .online-status-msg {
+    color: var(--color-on-surface-variant);
+  }
+
+  /* ── Turn / Outcome Status Pill ────────────────────────────────────────── */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-lg);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    flex-shrink: 0;
+    transition: background-color var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .status-dot[data-state="x"] {
+    background-color: var(--color-primary);
+  }
+
+  .status-dot[data-state="o"] {
+    background-color: var(--color-secondary);
+  }
+
+  .status-dot[data-state="draw"] {
+    background-color: var(--color-outline);
+  }
+
+  /* ── 3×3 Hairline Game Board ───────────────────────────────────────────── */
+  .board-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: clamp(200px, calc(100dvh - var(--header-height) - 250px), 392px);
+    margin-inline: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    width: 100%;
+    height: 100%;
+  }
+
+  .board-cell {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    transition: background-color var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  /* Internal hairline grid lines only */
+  .board-cell:not(:nth-child(3n)) {
+    border-right: 2px solid var(--color-outline-variant);
+  }
+
+  .board-cell:not(:nth-child(n + 7)) {
+    border-bottom: 2px solid var(--color-outline-variant);
+  }
+
+  .board-cell:hover:not(:disabled) {
+    background-color: var(--color-board-hover);
+  }
+
+  .board-cell:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+  }
+
+  .board-cell--win {
+    background-color: var(--color-surface-container);
+  }
+
+  .board-mark {
+    width: 58%;
+    height: 58%;
+    max-width: 56px;
+    max-height: 56px;
+  }
+
+  .board-mark--x {
+    color: var(--color-primary);
+  }
+
+  .board-mark--o {
+    color: var(--color-secondary);
+  }
+
+  .win-overlay {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .win-overlay[data-winner="x"] {
+    color: var(--color-primary);
+  }
+
+  .win-overlay[data-winner="o"] {
+    color: var(--color-secondary);
+  }
+
+  /* ── Rematch Prompt ────────────────────────────────────────────────────── */
+  .rematch-prompt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .rematch-prompt__meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .rematch-prompt__headline {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rematch-prompt__subtext {
+    color: var(--color-on-surface-variant);
+  }
+
+  /* ── Game Guide Cards & Keyboard Bar ───────────────────────────────────── */
+  .eyebrow {
+    color: var(--color-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .guide-card {
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .guide-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .guide-card__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-icon-badge-bg);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .guide-card__badge--primary {
+    color: var(--color-primary);
+  }
+
+  .guide-card__badge--secondary {
+    color: var(--color-secondary);
+  }
+
+  .guide-card__index,
+  .guide-card__body {
+    color: var(--color-on-surface-variant);
+  }
+
+  .kbd-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+    margin: 0 auto;
+  }
+
+  .kbd-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-on-surface-variant);
+  }
+
+  .kbd-key {
+    padding: 0 var(--space-xs);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-icon-badge-bg);
+    border: 1px solid var(--color-outline-variant);
+    color: var(--color-on-surface);
+  }
+
+  /* ── FAQ Accordion ─────────────────────────────────────────────────────── */
+  .faq-item {
+    background-color: var(--color-surface-container-lowest);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .faq-item__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    cursor: pointer;
+    color: var(--color-on-surface);
+  }
+
+  .faq-item__lead {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .faq-item__num {
+    color: var(--color-secondary);
+  }
+
+  .faq-item__chevron {
+    color: var(--color-on-surface-variant);
+    transition: transform var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .faq-item[open] .faq-item__chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-item__answer {
+    margin-top: var(--space-sm);
+    color: var(--color-on-surface-variant);
+  }
+
+  /* ── Settings Controls ─────────────────────────────────────────────────── */
+  .settings-section-label {
+    color: var(--color-on-surface-variant);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .settings-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .settings-card--row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  .settings-card--compact {
+    padding: var(--space-sm);
+  }
+
+  .settings-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  .settings-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .settings-card__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .settings-card__status {
+    color: var(--color-primary);
+  }
+
+  .settings-card__sub {
+    color: var(--color-on-surface-variant);
+  }
+
+  .field-label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .field-label__x {
+    color: var(--color-primary);
+  }
+
+  .field-label__o {
+    color: var(--color-secondary);
+  }
+
+  .text-input {
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-input-bg);
+    border: 1px solid var(--color-outline-variant);
+    color: var(--color-on-surface);
+  }
+
+  .text-input::placeholder {
+    color: var(--color-on-surface-variant);
+    opacity: 0.7;
+  }
+
+  .text-input:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-primary);
+  }
+
+  .text-input--secondary:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-secondary);
+  }
+
+  .text-input--code {
+    flex: 1;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container-lowest);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+  }
+
+  .text-input--code::placeholder {
+    text-transform: none;
+    font-family: var(--font-body);
+  }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-container);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  .segmented__btn {
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-full);
+    color: var(--color-on-surface-variant);
+    text-align: center;
+    transition:
+      background-color var(--duration-tile-press) var(--ease-tile-press),
+      color var(--duration-tile-press) var(--ease-tile-press),
+      box-shadow var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .segmented__btn:hover {
+    color: var(--color-on-surface);
+  }
+
+  .segmented__btn[aria-pressed="true"] {
+    background-color: var(--color-seg-active-bg);
+    color: var(--color-on-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ── Pill Toggle Switch ────────────────────────────────────────────────── */
+  .switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 48px;
+    height: 24px;
+    padding: 4px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-outline-variant);
+    flex-shrink: 0;
+    transition: background-color var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .switch[aria-checked="true"] {
+    background-color: var(--color-primary);
+  }
+
+  .switch__thumb {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-container-lowest);
+    box-shadow: var(--shadow-sm);
+    transform: translateX(0);
+    transition: transform var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .switch[aria-checked="true"] .switch__thumb {
+    background-color: var(--color-on-primary);
+    transform: translateX(24px);
+  }
+
+  .switch--sm {
+    width: 40px;
+    height: 22px;
+    padding: 3px;
+  }
+
+  .switch--sm .switch__thumb {
+    width: 16px;
+    height: 16px;
+  }
+
+  .switch--sm[aria-checked="true"] .switch__thumb {
+    transform: translateX(18px);
+  }
+
+  /* ── Theme Colour Swatches ─────────────────────────────────────────────── */
+  .swatch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-top: 2px;
+  }
+
+  .swatch-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-on-primary);
+    box-shadow: 0 0 0 1px var(--color-outline-variant);
+    transition: transform var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .swatch-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .swatch-btn:active {
+    transform: scale(0.95);
+  }
+
+  .swatch-btn[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 2px var(--color-surface-container-low),
+      0 0 0 4px var(--color-primary);
+  }
+
+  .swatch-btn--slate {
+    background-color: var(--swatch-slate);
+  }
+
+  .swatch-btn--cobalt {
+    background-color: var(--swatch-cobalt);
+  }
+
+  .swatch-btn--emerald {
+    background-color: var(--swatch-emerald);
+  }
+
+  .swatch-btn--violet {
+    background-color: var(--swatch-violet);
+  }
+
+  .swatch-btn__tick {
+    opacity: 0;
+  }
+
+  .swatch-btn[aria-pressed="true"] .swatch-btn__tick {
+    opacity: 1;
+  }
+}

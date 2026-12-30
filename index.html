@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Slate Grid — Minimal, accessible 3×3 Tic Tac Toe with 2-Player, Bot AI, and multi-tab online play."
+    />
+    <title>Tic Tac Toe — Slate Grid</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+    <!-- Single CSS Entry Point (imports @layer modules in cascade order) -->
+    <link rel="stylesheet" href="./src/css/main.css" />
+
+    <script type="module" src="./src/js/main.js"></script>
+  </head>
+  <body data-game="tic-tac-toe">
+    <a class="skip-link type-label-lg" href="#play">Skip to game</a>
+
+    <div class="app-shell">
+      <!-- Site Header -->
+      <header class="site-header">
+        <div class="site-header__inner">
+          <a class="brand-link" href="#play" aria-label="Slate Grid home">
+            <span class="brand-link__mark" aria-hidden="true">
+              <svg width="16" height="16" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-grid"></use>
+              </svg>
+            </span>
+            <span class="brand-link__text">Slate Grid</span>
+          </a>
+
+          <nav class="header-nav" aria-label="Primary navigation">
+            <a class="nav-link type-label-lg" href="#play" aria-current="page">Play</a>
+            <a class="nav-link type-label-lg" href="#rules">Rules</a>
+            <a class="nav-link type-label-lg" href="#modes">Modes</a>
+            <a class="nav-link type-label-lg" href="#faq">FAQ</a>
+            <a class="nav-link type-label-lg" href="#about">About</a>
+          </nav>
+
+          <div class="header-actions">
+            <button
+              id="theme-toggle"
+              class="btn-icon"
+              type="button"
+              aria-label="Toggle dark mode"
+              title="Toggle dark mode"
+              aria-pressed="false"
+            >
+              <svg id="theme-icon-dark" width="16" height="16" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-moon"></use>
+              </svg>
+              <svg id="theme-icon-light" width="16" height="16" hidden aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-sun"></use>
+              </svg>
+            </button>
+
+            <button
+              id="settings-toggle"
+              class="btn-icon"
+              type="button"
+              aria-label="Open settings panel"
+              aria-controls="settings-panel"
+              aria-expanded="false"
+            >
+              <svg width="16" height="16" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-settings"></use>
+              </svg>
+            </button>
+
+            <button
+              id="mobile-menu-toggle"
+              class="btn-icon mobile-menu-trigger"
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-controls="mobile-nav"
+              aria-expanded="false"
+            >
+              <svg id="menu-icon-open" width="20" height="20" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-menu"></use>
+              </svg>
+              <svg id="menu-icon-close" width="20" height="20" hidden aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-close"></use>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+          <div class="mobile-nav__list">
+            <a class="mobile-nav__link type-label-lg" href="#play" aria-current="page">Play</a>
+            <a class="mobile-nav__link type-label-lg" href="#rules">Rules</a>
+            <a class="mobile-nav__link type-label-lg" href="#modes">Modes</a>
+            <a class="mobile-nav__link type-label-lg" href="#faq">FAQ</a>
+            <a class="mobile-nav__link type-label-lg" href="#about">About</a>
+          </div>
+        </nav>
+      </header>
+
+      <noscript>
+        <p class="noscript-banner type-body-md">
+          JavaScript is required to play Slate Grid. Please enable JavaScript in your browser settings.
+        </p>
+      </noscript>
+
+      <!-- Main Content -->
+      <main id="play" class="main-content">
+        <!-- Unified Game Card -->
+        <article class="game-card" aria-label="Tic Tac Toe game">
+          <!-- Single-Line Top Bar: Compact Scoreboard + Mode Switch -->
+          <div class="game-card__topbar">
+            <section class="scoreboard" aria-label="Scoreboard">
+              <article
+                id="score-card-x"
+                class="score-pill score-pill--x"
+                data-active="true"
+                aria-label="Player X score"
+                title="Player X"
+              >
+                <svg width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-mark-x"></use>
+                </svg>
+                <span id="score-x" class="score-pill__count">0</span>
+              </article>
+
+              <article
+                id="score-card-draw"
+                class="score-pill score-pill--draw"
+                aria-label="Draws score"
+                title="Draws"
+              >
+                <svg width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-mark-draw"></use>
+                </svg>
+                <span id="score-draw" class="score-pill__count">0</span>
+              </article>
+
+              <article
+                id="score-card-o"
+                class="score-pill score-pill--o"
+                data-active="false"
+                aria-label="Player O score"
+                title="Player O"
+              >
+                <svg width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-mark-o"></use>
+                </svg>
+                <span id="score-o" class="score-pill__count">0</span>
+              </article>
+            </section>
+
+            <div class="mode-switch" role="group" aria-label="Game mode">
+              <button
+                id="mode-pvp"
+                class="mode-switch__btn"
+                type="button"
+                data-mode="pvp"
+                aria-label="2 Players"
+                title="2 Players"
+                aria-pressed="true"
+              >
+                <svg width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-pvp"></use>
+                </svg>
+              </button>
+
+              <button
+                id="mode-bot"
+                class="mode-switch__btn"
+                type="button"
+                data-mode="bot"
+                aria-label="vs Bot"
+                title="vs Bot"
+                aria-pressed="false"
+              >
+                <svg width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-bot"></use>
+                </svg>
+              </button>
+
+              <button
+                id="mode-online"
+                class="mode-switch__btn"
+                type="button"
+                data-mode="online"
+                aria-label="Play Online"
+                title="Play Online (same-browser tabs)"
+                aria-pressed="false"
+              >
+                <svg width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-globe"></use>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Online Room Panel -->
+          <section
+            id="online-room-panel"
+            class="online-panel"
+            aria-label="Online multiplayer room"
+            hidden
+          >
+            <div id="online-lobby-view" class="online-panel__lobby">
+              <div class="online-panel__row">
+                <span class="type-label-lg">Play Across Tabs</span>
+                <button
+                  id="online-create-btn"
+                  class="btn-pill btn-pill--primary type-label-sm"
+                  type="button"
+                >
+                  Create Room
+                </button>
+              </div>
+
+              <div id="online-host-box" class="online-host-box" hidden>
+                <div class="online-host-box__meta">
+                  <span class="type-label-sm online-status-msg">Room Code</span>
+                  <span id="online-room-code-display" class="online-host-box__code">SG-0000</span>
+                </div>
+                <button
+                  id="online-copy-btn"
+                  class="btn-pill btn-pill--secondary btn-pill--compact type-label-sm"
+                  type="button"
+                >
+                  Copy Link
+                </button>
+              </div>
+
+              <form id="online-join-form" class="online-panel__join-row" novalidate>
+                <label class="sr-only" for="online-join-input">Friend's room code</label>
+                <input
+                  id="online-join-input"
+                  class="text-input text-input--code type-body-md"
+                  type="text"
+                  maxlength="12"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Enter room code (e.g. SG-4821)"
+                />
+                <button id="online-join-btn" class="btn-join type-label-lg" type="submit">
+                  Join
+                </button>
+              </form>
+
+              <p id="online-status-msg" class="type-label-sm online-status-msg" role="status" aria-live="polite">
+                Create a room and share the code or link with another tab.
+              </p>
+            </div>
+
+            <div id="online-connected-view" class="online-connected" hidden>
+              <div class="online-connected__info">
+                <span class="status-dot" data-state="x" aria-hidden="true"></span>
+                <span id="online-connected-label" class="online-connected__label type-label-lg">
+                  Connected · You are X
+                </span>
+              </div>
+              <button
+                id="online-leave-btn"
+                class="btn-pill btn-pill--secondary btn-pill--compact type-label-sm"
+                type="button"
+              >
+                Leave
+              </button>
+            </div>
+          </section>
+
+          <!-- Turn / Outcome Status Pill -->
+          <div class="game-card__status-row">
+            <div id="status-pill" class="status-pill" role="status" aria-live="polite" aria-atomic="true">
+              <span id="status-dot" class="status-dot" data-state="x" aria-hidden="true"></span>
+              <span id="status-text" class="type-label-lg">Player X's Turn</span>
+            </div>
+          </div>
+
+          <!-- 3×3 Interactive Board -->
+          <section class="board-wrapper" aria-label="Game board">
+            <div id="board" class="board" role="grid" aria-label="Tic Tac Toe 3 by 3 grid">
+              <button type="button" class="board-cell" role="gridcell" data-index="0" aria-label="Row 1, Column 1, empty"></button>
+              <button type="button" class="board-cell" role="gridcell" data-index="1" aria-label="Row 1, Column 2, empty"></button>
+              <button type="button" class="board-cell" role="gridcell" data-index="2" aria-label="Row 1, Column 3, empty"></button>
+              <button type="button" class="board-cell" role="gridcell" data-index="3" aria-label="Row 2, Column 1, empty"></button>
+              <button type="button" class="board-cell" role="gridcell" data-index="4" aria-label="Row 2, Column 2, empty"></button>
+              <button type="button" class="board-cell" role="gridcell" data-index="5" aria-label="Row 2, Column 3, empty"></button>
+              <button type="button" class="board-cell" role="gridcell" data-index="6" aria-label="Row 3, Column 1, empty"></button>
+              <button type="button" class="board-cell" role="gridcell" data-index="7" aria-label="Row 3, Column 2, empty"></button>
+              <button type="button" class="board-cell" role="gridcell" data-index="8" aria-label="Row 3, Column 3, empty"></button>
+            </div>
+
+            <svg
+              id="win-overlay"
+              class="win-overlay"
+              viewBox="0 0 300 300"
+              data-winner="x"
+              hidden
+              aria-hidden="true"
+            >
+              <line
+                id="win-line"
+                class="win-strike-line"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="0"
+                stroke="currentColor"
+                stroke-width="8"
+                stroke-linecap="round"
+              ></line>
+            </svg>
+          </section>
+
+          <!-- Post-Match Rematch Prompt -->
+          <div id="rematch-prompt" class="rematch-prompt" role="region" aria-label="Match result" hidden>
+            <div class="rematch-prompt__meta">
+              <span id="rematch-headline" class="rematch-prompt__headline type-title-md">Round Complete</span>
+              <span id="rematch-subtext" class="rematch-prompt__subtext type-label-sm">Ready for another round?</span>
+            </div>
+            <button id="rematch-btn" class="btn-pill btn-pill--primary type-label-lg" type="button">
+              Rematch
+            </button>
+          </div>
+
+          <!-- Icon-Only Action Footer -->
+          <footer class="game-card__footer">
+            <button
+              id="new-round-btn"
+              class="btn-action-primary"
+              type="button"
+              aria-label="New Round"
+              title="New Round (R)"
+            >
+              <svg width="20" height="20" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-refresh"></use>
+              </svg>
+            </button>
+
+            <button
+              id="reset-scores-btn"
+              class="btn-action-secondary"
+              type="button"
+              aria-label="Reset Scores"
+              title="Reset Scores"
+            >
+              <svg width="20" height="20" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-trash"></use>
+              </svg>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Content Section: Game Guide -->
+        <section id="rules" class="content-section" aria-labelledby="content-heading">
+          <div class="section-header">
+            <span class="eyebrow type-label-sm">Game Guide</span>
+            <h1 id="content-heading" class="type-headline-md">Simple Rules, Sharp Strategy</h1>
+            <p class="section-header__desc type-body-md">
+              Classic 3×3 Tic Tac Toe stripped down to crisp hairline geometry, instant turn feedback, and distraction-free focus.
+            </p>
+          </div>
+
+          <div class="guide-grid">
+            <article class="guide-card">
+              <div class="guide-card__top">
+                <span class="guide-card__badge guide-card__badge--primary" aria-hidden="true">
+                  <svg width="20" height="20" aria-hidden="true">
+                    <use href="./assets/icons/sprite.svg#icon-grid"></use>
+                  </svg>
+                </span>
+                <span class="guide-card__index type-label-sm">01</span>
+              </div>
+              <h2 class="type-title-md">Three in a Row</h2>
+              <p class="guide-card__body type-body-md">
+                Player X opens every round by default. Claim any open square until one player connects three horizontally, vertically, or diagonally.
+              </p>
+            </article>
+
+            <article id="modes" class="guide-card">
+              <div class="guide-card__top">
+                <span class="guide-card__badge guide-card__badge--secondary" aria-hidden="true">
+                  <svg width="20" height="20" aria-hidden="true">
+                    <use href="./assets/icons/sprite.svg#icon-bot"></use>
+                  </svg>
+                </span>
+                <span class="guide-card__index type-label-sm">02</span>
+              </div>
+              <h2 class="type-title-md">2-Player or vs Bot</h2>
+              <p class="guide-card__body type-body-md">
+                Switch between local pass-and-play with a friend or a solo match against a Casual, Tactical, or unbeatable Bot opponent.
+              </p>
+            </article>
+
+            <article id="about" class="guide-card">
+              <div class="guide-card__top">
+                <span class="guide-card__badge guide-card__badge--primary" aria-hidden="true">
+                  <svg width="20" height="20" aria-hidden="true">
+                    <use href="./assets/icons/sprite.svg#icon-moon"></use>
+                  </svg>
+                </span>
+                <span class="guide-card__index type-label-sm">03</span>
+              </div>
+              <h2 class="type-title-md">Sound &amp; Slate Mode</h2>
+              <p class="guide-card__body type-body-md">
+                Use the header moon/sun icon to toggle light and dark slate themes, or open Settings to mute audio and pick an accent preset.
+              </p>
+            </article>
+
+            <article id="online-guide" class="guide-card">
+              <div class="guide-card__top">
+                <span class="guide-card__badge guide-card__badge--secondary" aria-hidden="true">
+                  <svg width="20" height="20" aria-hidden="true">
+                    <use href="./assets/icons/sprite.svg#icon-globe"></use>
+                  </svg>
+                </span>
+                <span class="guide-card__index type-label-sm">04</span>
+              </div>
+              <h2 class="type-title-md">Multi-Tab Play</h2>
+              <p class="guide-card__body type-body-md">
+                Tap the globe icon to create a room and share the room code or link with another browser tab. Turns and scores stay synced natively with zero external servers.
+              </p>
+            </article>
+          </div>
+
+          <div class="kbd-bar" aria-label="Keyboard shortcuts">
+            <span class="kbd-item type-label-sm"><kbd class="kbd-key">1–9</kbd> Place mark</span>
+            <span class="kbd-item type-label-sm"><kbd class="kbd-key">Arrows</kbd> Navigate</span>
+            <span class="kbd-item type-label-sm"><kbd class="kbd-key">R</kbd> New round</span>
+            <span class="kbd-item type-label-sm"><kbd class="kbd-key">Esc</kbd> Close menu</span>
+          </div>
+        </section>
+
+        <!-- FAQ Section (9 items) -->
+        <section id="faq" class="content-section content-section--faq" aria-labelledby="faq-heading">
+          <div class="section-header">
+            <span class="eyebrow type-label-sm">FAQ</span>
+            <h2 id="faq-heading" class="type-headline-md">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-item__summary type-title-md">
+                <span class="faq-item__lead">
+                  <span class="faq-item__num type-label-sm">01</span>
+                  <span>Who goes first in each round?</span>
+                </span>
+                <svg class="faq-item__chevron" width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-chevron"></use>
+                </svg>
+              </summary>
+              <p class="faq-item__answer type-body-md">
+                Player X opens every round by default. You can switch to O or Alternate starting players anytime inside Settings.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__summary type-title-md">
+                <span class="faq-item__lead">
+                  <span class="faq-item__num type-label-sm">02</span>
+                  <span>How do I switch between 2 Players and vs Bot?</span>
+                </span>
+                <svg class="faq-item__chevron" width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-chevron"></use>
+                </svg>
+              </summary>
+              <p class="faq-item__answer type-body-md">
+                Use the three-icon mode toggle in the top-right corner of the game card. Switching modes resets the board and scoreboard for a fresh session.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__summary type-title-md">
+                <span class="faq-item__lead">
+                  <span class="faq-item__num type-label-sm">03</span>
+                  <span>How smart is the Bot opponent?</span>
+                </span>
+                <svg class="faq-item__chevron" width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-chevron"></use>
+                </svg>
+              </summary>
+              <p class="faq-item__answer type-body-md">
+                Choose Casual for relaxed play, Tactical to win/block and contest the center, or Max for an unbeatable minimax solver.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__summary type-title-md">
+                <span class="faq-item__lead">
+                  <span class="faq-item__num type-label-sm">04</span>
+                  <span>What is the difference between New Round and Reset Scores?</span>
+                </span>
+                <svg class="faq-item__chevron" width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-chevron"></use>
+                </svg>
+              </summary>
+              <p class="faq-item__answer type-body-md">
+                The circular refresh button clears the 3×3 board while keeping your win and draw counts. The trash icon clears both the board and all scores back to zero.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__summary type-title-md">
+                <span class="faq-item__lead">
+                  <span class="faq-item__num type-label-sm">05</span>
+                  <span>Where can I mute sound effects?</span>
+                </span>
+                <svg class="faq-item__chevron" width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-chevron"></use>
+                </svg>
+              </summary>
+              <p class="faq-item__answer type-body-md">
+                Click the gear icon in the top navigation bar to open the Settings panel, then slide the Sound toggle off to play silently.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__summary type-title-md">
+                <span class="faq-item__lead">
+                  <span class="faq-item__num type-label-sm">06</span>
+                  <span>How do I turn on Dark Mode?</span>
+                </span>
+                <svg class="faq-item__chevron" width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-chevron"></use>
+                </svg>
+              </summary>
+              <p class="faq-item__answer type-body-md">
+                Click the moon/sun icon next to the Settings gear in the top header to toggle between the light and dark slate palettes.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__summary type-title-md">
+                <span class="faq-item__lead">
+                  <span class="faq-item__num type-label-sm">07</span>
+                  <span>What happens when a round ends in a draw?</span>
+                </span>
+                <svg class="faq-item__chevron" width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-chevron"></use>
+                </svg>
+              </summary>
+              <p class="faq-item__answer type-body-md">
+                If all nine squares are filled without a three-in-a-row winner, the middle draw counter increments by one and the status pill announces a Draw Game.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__summary type-title-md">
+                <span class="faq-item__lead">
+                  <span class="faq-item__num type-label-sm">08</span>
+                  <span>Does Slate Grid save my preferences or collect data?</span>
+                </span>
+                <svg class="faq-item__chevron" width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-chevron"></use>
+                </svg>
+              </summary>
+              <p class="faq-item__answer type-body-md">
+                No tracking, accounts, or cookies are used. Only your UI preferences stay in your browser's local storage; session scores remain ephemeral.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__summary type-title-md">
+                <span class="faq-item__lead">
+                  <span class="faq-item__num type-label-sm">09</span>
+                  <span>How does Online Room mode work without external libraries?</span>
+                </span>
+                <svg class="faq-item__chevron" width="16" height="16" aria-hidden="true">
+                  <use href="./assets/icons/sprite.svg#icon-chevron"></use>
+                </svg>
+              </summary>
+              <p class="faq-item__answer type-body-md">
+                Select the globe icon and click Create Room to generate a room code (like SG-4821). Opening the invite link or entering the code in another tab syncs moves and scores natively via BroadcastChannel.
+              </p>
+            </details>
+          </div>
+        </section>
+      </main>
+
+      <!-- Site Footer -->
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          <p class="footer-link type-body-md">Slate Grid © 2026</p>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a class="footer-link type-body-md" href="#rules">Rules</a>
+            <a class="footer-link type-body-md" href="#modes">Modes</a>
+            <a class="footer-link type-body-md" href="#faq">FAQ</a>
+            <a class="footer-link type-body-md" href="#about">About</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Settings Drawer Backdrop -->
+    <div id="settings-backdrop" class="drawer-backdrop" data-open="false" aria-hidden="true"></div>
+
+    <!-- Slide-Over Settings Drawer -->
+    <aside
+      id="settings-panel"
+      class="settings-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-title"
+      data-open="false"
+      aria-hidden="true"
+      inert
+    >
+      <div class="settings-drawer__header">
+        <h2 id="settings-title" class="type-headline-md">Settings</h2>
+        <button
+          id="settings-close"
+          class="btn-icon btn-icon--sm"
+          type="button"
+          aria-label="Close settings panel"
+        >
+          <svg width="16" height="16" aria-hidden="true">
+            <use href="./assets/icons/sprite.svg#icon-close"></use>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Group 1: Game Settings -->
+      <section class="settings-group" aria-labelledby="settings-game-heading">
+        <h3 id="settings-game-heading" class="settings-section-label type-label-sm">Game Settings</h3>
+
+        <div class="settings-card">
+          <span class="type-title-md">Player Names</span>
+          <div class="settings-names-grid">
+            <label class="field-label" for="player-x-input">
+              <span class="field-label__x type-label-sm">Player X</span>
+              <input
+                id="player-x-input"
+                class="text-input type-body-md"
+                type="text"
+                maxlength="16"
+                placeholder="Player X"
+              />
+            </label>
+
+            <label class="field-label" for="player-o-input">
+              <span class="field-label__o type-label-sm">Player O</span>
+              <input
+                id="player-o-input"
+                class="text-input text-input--secondary type-body-md"
+                type="text"
+                maxlength="16"
+                placeholder="Player O"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-card__header">
+            <span class="type-title-md">Bot Difficulty</span>
+            <span id="difficulty-status-label" class="settings-card__status type-label-sm">Tactical</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Bot difficulty">
+            <button class="segmented__btn type-label-lg" type="button" data-difficulty="casual" aria-pressed="false">Casual</button>
+            <button class="segmented__btn type-label-lg" type="button" data-difficulty="tactical" aria-pressed="true">Tactical</button>
+            <button class="segmented__btn type-label-lg" type="button" data-difficulty="unbeatable" aria-pressed="false">Max</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-card__header">
+            <span class="type-title-md">Opening Move</span>
+            <span id="starter-status-label" class="settings-card__status type-label-sm">Player X</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Opening move">
+            <button class="segmented__btn type-label-lg" type="button" data-starter="X" aria-pressed="true">X</button>
+            <button class="segmented__btn type-label-lg" type="button" data-starter="alt" aria-pressed="false">Alt</button>
+            <button class="segmented__btn type-label-lg" type="button" data-starter="O" aria-pressed="false">O</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group 2: Audio & Display -->
+      <section class="settings-group" aria-labelledby="settings-display-heading">
+        <h3 id="settings-display-heading" class="settings-section-label type-label-sm">Audio &amp; Display</h3>
+
+        <div class="settings-toggles-grid">
+          <div class="settings-card settings-card--row settings-card--compact">
+            <div class="settings-card__meta">
+              <svg id="volume-icon-on" width="16" height="16" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-volume-on"></use>
+              </svg>
+              <svg id="volume-icon-off" width="16" height="16" hidden aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-volume-off"></use>
+              </svg>
+              <span class="type-label-lg">Sound</span>
+              <span id="volume-status-label" class="sr-only">On</span>
+            </div>
+            <button
+              id="volume-toggle"
+              class="switch switch--sm"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              aria-label="Toggle sound"
+            >
+              <span class="switch__thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="settings-card settings-card--row settings-card--compact">
+            <div class="settings-card__meta">
+              <svg width="16" height="16" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-motion"></use>
+              </svg>
+              <span class="type-label-lg">Motion</span>
+              <span id="anim-status-label" class="sr-only">On</span>
+            </div>
+            <button
+              id="anim-toggle"
+              class="switch switch--sm"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              aria-label="Toggle mark and win animations"
+            >
+              <span class="switch__thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-card__header">
+            <span class="type-label-lg">Theme Colour</span>
+            <span id="accent-status-label" class="settings-card__status type-label-sm">Slate</span>
+          </div>
+          <div class="swatch-row" role="group" aria-label="Theme colour">
+            <button
+              class="swatch-btn swatch-btn--slate"
+              type="button"
+              data-accent-option="slate"
+              aria-label="Slate theme"
+              aria-pressed="true"
+            >
+              <svg class="swatch-btn__tick" width="16" height="16" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-check"></use>
+              </svg>
+            </button>
+            <button
+              class="swatch-btn swatch-btn--cobalt"
+              type="button"
+              data-accent-option="cobalt"
+              aria-label="Cobalt theme"
+              aria-pressed="false"
+            >
+              <svg class="swatch-btn__tick" width="16" height="16" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-check"></use>
+              </svg>
+            </button>
+            <button
+              class="swatch-btn swatch-btn--emerald"
+              type="button"
+              data-accent-option="emerald"
+              aria-label="Mint theme"
+              aria-pressed="false"
+            >
+              <svg class="swatch-btn__tick" width="16" height="16" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-check"></use>
+              </svg>
+            </button>
+            <button
+              class="swatch-btn swatch-btn--violet"
+              type="button"
+              data-accent-option="violet"
+              aria-label="Violet theme"
+              aria-pressed="false"
+            >
+              <svg class="swatch-btn__tick" width="16" height="16" aria-hidden="true">
+                <use href="./assets/icons/sprite.svg#icon-check"></use>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <button id="reset-defaults-btn" class="btn-pill btn-pill--block type-label-lg" type="button">
+        Reset Defaults
+      </button>
+    </aside>
+  </body>
+</html>

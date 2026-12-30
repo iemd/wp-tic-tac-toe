@@ -1,0 +1,1933 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe — Slate Grid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="73f039aebdef4fc8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#1D2B3E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#334155',
+        'light-on-primary-container': '#9EADC5',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#38270A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#503D1E',
+        'light-on-tertiary-container': '#C3A881',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C23',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D7DAE4',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F3FE',
+        'light-surface-container': '#EBEEF8',
+        'light-surface-container-high': '#E5E8F3',
+        'light-surface-container-highest': '#DFE2ED',
+        'light-on-surface': '#181C23',
+        'light-surface-variant': '#E1E2E9',
+        'light-on-surface-variant': '#44474C',
+        'light-outline': '#75777D',
+        'light-outline-variant': '#C5C6CD',
+        'light-inverse-surface': '#2C3039',
+        'light-inverse-on-surface': '#EDF0FB',
+        'light-inverse-primary': '#B9C7E0',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B9C7E0',
+        'dark-on-primary': '#233144',
+        'dark-primary-container': '#334155',
+        'dark-on-primary-container': '#9EADC5',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#DFC299',
+        'dark-on-tertiary': '#3F2D10',
+        'dark-tertiary-container': '#503D1E',
+        'dark-on-tertiary-container': '#C3A881',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F141B',
+        'dark-on-background': '#DFE2ED',
+        'dark-surface': '#0F141B',
+        'dark-surface-dim': '#0F141B',
+        'dark-surface-bright': '#353942',
+        'dark-surface-container-lowest': '#0A0E15',
+        'dark-surface-container-low': '#181C23',
+        'dark-surface-container': '#1C2027',
+        'dark-surface-container-high': '#262A32',
+        'dark-surface-container-highest': '#31353D',
+        'dark-on-surface': '#DFE2ED',
+        'dark-surface-variant': '#44474C',
+        'dark-on-surface-variant': '#C5C6CD',
+        'dark-outline': '#8E9197',
+        'dark-outline-variant': '#44474C',
+        'dark-inverse-surface': '#DFE2ED',
+        'dark-inverse-on-surface': '#2C3039',
+        'dark-inverse-primary': '#515F74',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Spline Sans Mono"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'mark-draw': '280ms',
+        'tile-press': '120ms',
+        'win-line': '320ms',
+      },
+      transitionDelay: {
+        'mark-draw': '0ms',
+        'tile-press': '0ms',
+        'win-line': '80ms',
+      },
+      transitionTimingFunction: {
+        'mark-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tile-press': 'ease-out',
+        'win-line': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* X & O SVG stroke animations */
+    @keyframes draw-line {
+      from { stroke-dashoffset: 80; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes draw-circle {
+      from { stroke-dashoffset: 180; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes draw-win-line {
+      from { stroke-dashoffset: 400; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes pop-subtle {
+      0% { transform: scale(0.94); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .mark-x-line-1 {
+      stroke-dasharray: 80;
+      stroke-dashoffset: 80;
+      animation: draw-line 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .mark-x-line-2 {
+      stroke-dasharray: 80;
+      stroke-dashoffset: 80;
+      animation: draw-line 160ms cubic-bezier(0.22, 1, 0.36, 1) 110ms forwards;
+    }
+
+    .mark-o-circle {
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: rotate(-90deg);
+      animation: draw-circle 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .win-strike-line {
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: draw-win-line 320ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
+    }
+
+    .cell-win-pop {
+      animation: pop-subtle 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mark-x-line-1,
+      .mark-x-line-2,
+      .mark-o-circle,
+      .win-strike-line,
+      .cell-win-pop {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+
+    .no-animations .mark-x-line-1,
+    .no-animations .mark-x-line-2,
+    .no-animations .mark-o-circle,
+    .no-animations .win-strike-line,
+    .no-animations .cell-win-pop {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+
+    /* Theme Colour Presets */
+    [data-accent="cobalt"] .bg-light-primary { background-color: #1D4ED8 !important; }
+    [data-accent="cobalt"] .text-light-primary { color: #1D4ED8 !important; }
+    [data-accent="cobalt"] .border-light-primary { border-color: #1D4ED8 !important; }
+    [data-accent="cobalt"] .bg-light-secondary { background-color: #DC2626 !important; }
+    [data-accent="cobalt"] .text-light-secondary { color: #DC2626 !important; }
+    [data-accent="cobalt"] .border-light-secondary { border-color: #DC2626 !important; }
+    .dark[data-accent="cobalt"] .dark\:bg-dark-primary { background-color: #93C5FD !important; }
+    .dark[data-accent="cobalt"] .dark\:text-dark-primary { color: #93C5FD !important; }
+    .dark[data-accent="cobalt"] .dark\:border-dark-primary { border-color: #93C5FD !important; }
+    .dark[data-accent="cobalt"] .dark\:bg-dark-secondary { background-color: #FCA5A5 !important; }
+    .dark[data-accent="cobalt"] .dark\:text-dark-secondary { color: #FCA5A5 !important; }
+    .dark[data-accent="cobalt"] .dark\:border-dark-secondary { border-color: #FCA5A5 !important; }
+
+    [data-accent="emerald"] .bg-light-primary { background-color: #047857 !important; }
+    [data-accent="emerald"] .text-light-primary { color: #047857 !important; }
+    [data-accent="emerald"] .border-light-primary { border-color: #047857 !important; }
+    [data-accent="emerald"] .bg-light-secondary { background-color: #B45309 !important; }
+    [data-accent="emerald"] .text-light-secondary { color: #B45309 !important; }
+    [data-accent="emerald"] .border-light-secondary { border-color: #B45309 !important; }
+    .dark[data-accent="emerald"] .dark\:bg-dark-primary { background-color: #6EE7B7 !important; }
+    .dark[data-accent="emerald"] .dark\:text-dark-primary { color: #6EE7B7 !important; }
+    .dark[data-accent="emerald"] .dark\:border-dark-primary { border-color: #6EE7B7 !important; }
+    .dark[data-accent="emerald"] .dark\:bg-dark-secondary { background-color: #FCD34D !important; }
+    .dark[data-accent="emerald"] .dark\:text-dark-secondary { color: #FCD34D !important; }
+    .dark[data-accent="emerald"] .dark\:border-dark-secondary { border-color: #FCD34D !important; }
+
+    [data-accent="violet"] .bg-light-primary { background-color: #6D28D9 !important; }
+    [data-accent="violet"] .text-light-primary { color: #6D28D9 !important; }
+    [data-accent="violet"] .border-light-primary { border-color: #6D28D9 !important; }
+    [data-accent="violet"] .bg-light-secondary { background-color: #BE185D !important; }
+    [data-accent="violet"] .text-light-secondary { color: #BE185D !important; }
+    [data-accent="violet"] .border-light-secondary { border-color: #BE185D !important; }
+    .dark[data-accent="violet"] .dark\:bg-dark-primary { background-color: #C4B5FD !important; }
+    .dark[data-accent="violet"] .dark\:text-dark-primary { color: #C4B5FD !important; }
+    .dark[data-accent="violet"] .dark\:border-dark-primary { border-color: #C4B5FD !important; }
+    .dark[data-accent="violet"] .dark\:bg-dark-secondary { background-color: #F9A8D4 !important; }
+    .dark[data-accent="violet"] .dark\:text-dark-secondary { color: #F9A8D4 !important; }
+    .dark[data-accent="violet"] .dark\:border-dark-secondary { border-color: #F9A8D4 !important; }
+
+    /* Live Theme Swatch Dots */
+    .swatch-slate { background-color: #0F172A; }
+    .dark .swatch-slate { background-color: #94A3B8; }
+    .swatch-cobalt { background-color: #1D4ED8; }
+    .dark .swatch-cobalt { background-color: #93C5FD; }
+    .swatch-emerald { background-color: #047857; }
+    .dark .swatch-emerald { background-color: #6EE7B7; }
+    .swatch-violet { background-color: #6D28D9; }
+    .dark .swatch-violet { background-color: #C4B5FD; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary transition-colors duration-tile-press ease-tile-press">
+  <div class="min-h-screen w-full flex flex-col">
+    <!-- Site Header -->
+    <header class="sticky top-0 z-30 w-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-tile-press ease-tile-press">
+      <div class="max-w-5xl mx-auto px-page-margin sm:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Brand -->
+        <a href="#play" class="inline-flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+              <line x1="9" y1="4" x2="9" y2="20"></line>
+              <line x1="15" y1="4" x2="15" y2="20"></line>
+              <line x1="4" y1="9" x2="20" y2="9"></line>
+              <line x1="4" y1="15" x2="20" y2="15"></line>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md">Slate Grid</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-sm">
+          <a href="#play" data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-body text-label-lg">Play</a>
+          <a href="#rules" data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-tile-press ease-tile-press">Rules</a>
+          <a href="#modes" data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-tile-press ease-tile-press">Modes</a>
+          <a href="#faq" data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-tile-press ease-tile-press">FAQ</a>
+          <a href="#about" data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-tile-press ease-tile-press">About</a>
+        </nav>
+
+        <!-- Header Actions: Side Settings Button + Mobile Hamburger -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="settings-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open settings panel" aria-controls="settings-panel" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container dark:hover:bg-dark-surface-container active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-controls="mobile-nav" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container dark:hover:bg-dark-surface-container active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <svg id="menu-icon-open" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg id="menu-icon-close" viewBox="0 0 24 24" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-page-margin py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="#play" data-design-text-token="label-lg" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-body text-label-lg">Play</a>
+          <a href="#rules" data-design-text-token="label-lg" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg">Rules</a>
+          <a href="#modes" data-design-text-token="label-lg" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg">Modes</a>
+          <a href="#faq" data-design-text-token="label-lg" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg">FAQ</a>
+          <a href="#about" data-design-text-token="label-lg" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg">About</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Game Area -->
+    <main id="play" class="flex-1 w-full flex flex-col items-center p-page-margin sm:p-gutter-xl py-section gap-section">
+      <!-- Unified Game Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-[440px] bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg sm:gap-gutter-xl transition-colors duration-tile-press ease-tile-press">
+        <!-- Single-Line Card Top Bar: Scoreboard + Mode Switch (SVG Icons Only) -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <!-- Compact Inline Scoreboard -->
+          <section aria-label="Scoreboard" class="flex items-center gap-gutter-xs">
+            <!-- Player X Score -->
+            <article id="score-card-x" data-component-id="card-filled" data-component-type="card" data-component-variant="filled" aria-label="Player X score" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-primary dark:border-dark-primary rounded-full px-gutter-sm py-gutter-xs transition-colors duration-tile-press ease-tile-press">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" aria-hidden="true">
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+              </svg>
+              <span id="score-x" data-design-text-token="title-md" class="font-display text-title-md text-light-primary dark:text-dark-primary tabular-nums">0</span>
+            </article>
+
+            <!-- Draws Score -->
+            <article id="score-card-draw" data-component-id="card-filled" data-component-type="card" data-component-variant="filled" aria-label="Draws score" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-gutter-sm py-gutter-xs transition-colors duration-tile-press ease-tile-press">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <line x1="6" y1="9" x2="18" y2="9"></line>
+                <line x1="6" y1="15" x2="18" y2="15"></line>
+              </svg>
+              <span id="score-draw" data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">0</span>
+            </article>
+
+            <!-- Player O Score -->
+            <article id="score-card-o" data-component-id="card-filled" data-component-type="card" data-component-variant="filled" aria-label="Player O score" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-gutter-sm py-gutter-xs transition-colors duration-tile-press ease-tile-press">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 text-light-secondary dark:text-dark-secondary shrink-0" fill="none" stroke="currentColor" stroke-width="2.75" aria-hidden="true">
+                <circle cx="12" cy="12" r="6.5"></circle>
+              </svg>
+              <span id="score-o" data-design-text-token="title-md" class="font-display text-title-md text-light-secondary dark:text-dark-secondary tabular-nums">0</span>
+            </article>
+          </section>
+
+          <!-- Mode Switch (SVG Icons Only) -->
+          <div role="group" aria-label="Game mode" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+            <button id="mode-pvp" type="button" data-mode="pvp" aria-label="2 Players" title="2 Players" aria-pressed="true" class="inline-flex items-center justify-center w-8 h-7 rounded-full transition-colors duration-tile-press ease-tile-press bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </button>
+            <button id="mode-bot" type="button" data-mode="bot" aria-label="vs Bot" title="vs Bot" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-7 rounded-full transition-colors duration-tile-press ease-tile-press text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="8" width="16" height="12" rx="3"></rect>
+                <path d="M12 8V4"></path>
+                <circle cx="12" cy="3" r="1"></circle>
+                <circle cx="9" cy="14" r="1" fill="currentColor"></circle>
+                <circle cx="15" cy="14" r="1" fill="currentColor"></circle>
+              </svg>
+            </button>
+            <button id="mode-online" type="button" data-mode="online" aria-label="Play Online" title="Play Online with Friend" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-7 rounded-full transition-colors duration-tile-press ease-tile-press text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3.6 9h16.8"></path>
+                <path d="M3.6 15h16.8"></path>
+                <path d="M12 3a14 14 0 0 1 0 18"></path>
+                <path d="M12 3a14 14 0 0 0 0 18"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      <!-- Online Room Panel (shown when mode === 'online') -->
+      <section id="online-room-panel" aria-label="Online multiplayer room" class="hidden flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <!-- Lobby View -->
+        <div id="online-lobby-view" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg font-medium text-light-on-surface dark:text-dark-on-surface">Play on Different Devices</span>
+            <button id="online-create-btn" type="button" data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm font-medium hover:opacity-95 active:scale-95 transition-all duration-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+              Create Room
+            </button>
+          </div>
+
+          <!-- Hosted Room Code Display -->
+          <div id="online-host-box" class="hidden flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Room Code</span>
+              <span id="online-room-code-display" class="font-display text-title-md text-light-primary dark:text-dark-primary tracking-wider">SG-0000</span>
+            </div>
+            <button id="online-copy-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm hover:opacity-90 active:scale-95 transition-all duration-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              Copy Link
+            </button>
+          </div>
+
+          <!-- Join Room Input -->
+          <div class="flex items-center gap-gutter-xs">
+            <input id="online-join-input" type="text" maxlength="12" placeholder="Enter room code (e.g. SG-4821)" aria-label="Friend&#39;s room code" class="flex-1 min-w-0 px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-display text-body-md uppercase text-light-on-surface dark:text-dark-on-surface placeholder:normal-case placeholder:font-body placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+            <button id="online-join-btn" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-lg font-medium hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-95 transition-all duration-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+              Join
+            </button>
+          </div>
+
+          <p id="online-status-msg" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Create a room and share the code or link with a friend.
+          </p>
+        </div>
+
+        <!-- Connected View -->
+        <div id="online-connected-view" class="hidden flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary shrink-0" aria-hidden="true"></span>
+            <span id="online-connected-label" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Connected · You are X</span>
+          </div>
+          <button id="online-leave-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm hover:opacity-90 active:scale-95 transition-all duration-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+            Leave
+          </button>
+        </div>
+      </section>
+
+      <!-- Turn / Outcome Status Pill -->
+      <div class="flex items-center justify-center">
+        <div id="status-pill" role="status" aria-live="polite" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+          <span id="status-text" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">Player X&#39;s Turn</span>
+        </div>
+      </div>
+
+      <!-- 3x3 Interactive Game Board -->
+      <section aria-label="Game board" class="relative w-full aspect-square">
+        <div id="board" class="grid grid-cols-3 grid-rows-3 w-full h-full">
+          <!-- 9 Minimal Grid Cells (Vertical & Horizontal Lines Only) -->
+          <button type="button" data-index="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-label="Row 1, Column 1, empty" class="board-cell aspect-square border-r-2 border-b-2 border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></button>
+          <button type="button" data-index="1" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-label="Row 1, Column 2, empty" class="board-cell aspect-square border-r-2 border-b-2 border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></button>
+          <button type="button" data-index="2" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-label="Row 1, Column 3, empty" class="board-cell aspect-square border-b-2 border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></button>
+          <button type="button" data-index="3" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-label="Row 2, Column 1, empty" class="board-cell aspect-square border-r-2 border-b-2 border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></button>
+          <button type="button" data-index="4" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-label="Row 2, Column 2, empty" class="board-cell aspect-square border-r-2 border-b-2 border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></button>
+          <button type="button" data-index="5" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-label="Row 2, Column 3, empty" class="board-cell aspect-square border-b-2 border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></button>
+          <button type="button" data-index="6" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-label="Row 3, Column 1, empty" class="board-cell aspect-square border-r-2 border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></button>
+          <button type="button" data-index="7" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-label="Row 3, Column 2, empty" class="board-cell aspect-square border-r-2 border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></button>
+          <button type="button" data-index="8" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-label="Row 3, Column 3, empty" class="board-cell aspect-square flex items-center justify-center transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></button>
+        </div>
+
+        <!-- Winning Strike-Through SVG Overlay -->
+        <svg id="win-overlay" viewBox="0 0 300 300" class="pointer-events-none absolute inset-0 w-full h-full hidden" aria-hidden="true">
+          <line id="win-line" x1="0" y1="0" x2="0" y2="0" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="win-strike-line"></line>
+        </svg>
+      </section>
+
+      <!-- Rematch Prompt (shown after a match finishes) -->
+      <div id="rematch-prompt" role="region" aria-label="Match result" class="hidden flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col min-w-0">
+          <span id="rematch-headline" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Round Complete</span>
+          <span id="rematch-subtext" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ready for another round?</span>
+        </div>
+        <button id="rematch-btn" type="button" data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg font-medium hover:opacity-95 active:scale-95 transition-all duration-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+          Rematch
+        </button>
+      </div>
+
+      <!-- Action Footer (Icon-Only) -->
+      <footer class="flex items-center justify-center gap-gutter-md">
+        <button id="new-round-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="New Round" title="New Round" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-transform duration-tile-press ease-tile-press hover:opacity-95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+            <path d="M8 16H3v5"></path>
+          </svg>
+        </button>
+
+        <button id="reset-scores-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Reset Scores" title="Reset Scores" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container dark:hover:bg-dark-surface-container active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18"></path>
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+            <line x1="10" y1="11" x2="10" y2="17"></line>
+            <line x1="14" y1="11" x2="14" y2="17"></line>
+          </svg>
+        </button>
+      </footer>
+      </article>
+
+      <!-- Content Section: Rules, Modes & About -->
+      <section id="rules" aria-labelledby="content-heading" class="w-full max-w-3xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs text-center">
+          <span data-design-text-token="label-sm" class="font-display text-label-sm uppercase tracking-wider text-light-secondary dark:text-dark-secondary">Game Guide</span>
+          <h1 id="content-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Simple Rules, Sharp Strategy</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xl mx-auto">
+            Classic 3×3 Tic Tac Toe stripped down to crisp hairline geometry, instant turn feedback, and distraction-free focus.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <div class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="9" y1="4" x2="9" y2="20"></line>
+                  <line x1="15" y1="4" x2="15" y2="20"></line>
+                  <line x1="4" y1="9" x2="20" y2="9"></line>
+                  <line x1="4" y1="15" x2="20" y2="15"></line>
+                </svg>
+              </div>
+              <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">01</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Three in a Row</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Player X opens every round. Claim any open square until one player connects three horizontally, vertically, or diagonally.
+            </p>
+          </article>
+
+          <article id="modes" data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <div class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary border border-light-outline-variant dark:border-dark-outline-variant">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="8" width="16" height="12" rx="3"></rect>
+                  <path d="M12 8V4"></path>
+                  <circle cx="12" cy="3" r="1"></circle>
+                  <circle cx="9" cy="14" r="1" fill="currentColor"></circle>
+                  <circle cx="15" cy="14" r="1" fill="currentColor"></circle>
+                </svg>
+              </div>
+              <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">02</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">2-Player or vs Bot</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Switch between local pass-and-play with a friend or a solo match against a Bot that blocks and counters threats.
+            </p>
+          </article>
+
+          <article id="about" data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <div class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </div>
+              <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">03</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Sound &amp; Slate Mode</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Open the top-right settings drawer anytime to mute synthesized audio cues or toggle between light and dark slate themes.
+            </p>
+          </article>
+
+          <article id="online-guide" data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <div class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary border border-light-outline-variant dark:border-dark-outline-variant">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3.6 9h16.8"></path>
+                  <path d="M3.6 15h16.8"></path>
+                  <path d="M12 3a14 14 0 0 1 0 18"></path>
+                  <path d="M12 3a14 14 0 0 0 0 18"></path>
+                </svg>
+              </div>
+              <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">04</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Online Multiplayer</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Tap the globe icon to create a room and share your short room code or invite link. Your friend joins as O with live turn sync across devices.
+            </p>
+          </article>
+        </div>
+
+        <!-- Keyboard Shortcuts Hint -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant mx-auto">
+          <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center gap-gutter-xs">
+            <kbd class="px-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">1–9</kbd>
+            <span>Place mark</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center gap-gutter-xs">
+            <kbd class="px-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">Arrows</kbd>
+            <span>Navigate</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center gap-gutter-xs">
+            <kbd class="px-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">R</kbd>
+            <span>New round</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center gap-gutter-xs">
+            <kbd class="px-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">Esc</kbd>
+            <span>Close menu</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- FAQs Section (8 Questions & Answers) -->
+      <section id="faq" aria-labelledby="faq-heading" class="w-full max-w-3xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs text-center">
+          <span data-design-text-token="label-sm" class="font-display text-label-sm uppercase tracking-wider text-light-secondary dark:text-dark-secondary">FAQ</span>
+          <h2 id="faq-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <details open class="group bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg px-gutter-lg py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-secondary dark:text-dark-secondary">01</span>
+                <span>Who goes first in each round?</span>
+              </span>
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-tile-press group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <p data-design-text-token="body-md" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Player X always makes the opening move at the start of every new round, whether you are playing 2-Player mode or against the Bot.
+            </p>
+          </details>
+
+          <details class="group bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg px-gutter-lg py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-secondary dark:text-dark-secondary">02</span>
+                <span>How do I switch between 2 Players and vs Bot?</span>
+              </span>
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-tile-press group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <p data-design-text-token="body-md" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Use the two-icon mode toggle in the top-right corner of the game card. Switching modes automatically resets the board and scoreboard for a fresh session.
+            </p>
+          </details>
+
+          <details class="group bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg px-gutter-lg py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-secondary dark:text-dark-secondary">03</span>
+                <span>How smart is the Bot opponent?</span>
+              </span>
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-tile-press group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <p data-design-text-token="body-md" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              The Bot checks for immediate winning moves first, blocks any three-in-a-row threat you set up, and prioritizes the center square when open.
+            </p>
+          </details>
+
+          <details class="group bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg px-gutter-lg py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-secondary dark:text-dark-secondary">04</span>
+                <span>What is the difference between New Round and Reset Scores?</span>
+              </span>
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-tile-press group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <p data-design-text-token="body-md" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              The circular refresh button clears the 3×3 board for the next round while keeping your win and draw counts. The trash icon clears both the board and all scores back to zero.
+            </p>
+          </details>
+
+          <details class="group bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg px-gutter-lg py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-secondary dark:text-dark-secondary">05</span>
+                <span>Where can I mute sound effects?</span>
+              </span>
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-tile-press group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <p data-design-text-token="body-md" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Click the gear icon in the top navigation bar to open the Settings panel, then slide the Sound toggle off to play silently.
+            </p>
+          </details>
+
+          <details class="group bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg px-gutter-lg py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-secondary dark:text-dark-secondary">06</span>
+                <span>How do I turn on Dark Mode?</span>
+              </span>
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-tile-press group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <p data-design-text-token="body-md" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Open the Settings panel from the header gear icon and flip the Dark Mode slider toggle to switch the entire interface to the dark slate palette.
+            </p>
+          </details>
+
+          <details class="group bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg px-gutter-lg py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-secondary dark:text-dark-secondary">07</span>
+                <span>What happens when a round ends in a draw?</span>
+              </span>
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-tile-press group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <p data-design-text-token="body-md" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              If all nine squares are filled without a three-in-a-row winner, the middle draw counter increments by one and the status pill announces a Draw Game.
+            </p>
+          </details>
+
+          <details class="group bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg px-gutter-lg py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-secondary dark:text-dark-secondary">08</span>
+                <span>Does Slate Grid save my scores or collect data?</span>
+              </span>
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-tile-press group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <p data-design-text-token="body-md" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              No. Everything runs locally in your browser with zero tracking, accounts, or cookies—your session scores stay private on your device.
+            </p>
+          </details>
+
+          <details class="group bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg px-gutter-lg py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-secondary dark:text-dark-secondary">09</span>
+                <span>How do I play online with a friend on another device?</span>
+              </span>
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-tile-press group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <p data-design-text-token="body-md" class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Select the globe icon in the mode switch and click Create Room to generate a short room code (like SG-4821). Share the code or invite link with your friend—when they enter the code and click Join, you play as X and they play as O with live move and score sync.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="w-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-tile-press ease-tile-press">
+      <div class="max-w-5xl mx-auto px-page-margin sm:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Slate Grid © 2026
+        </p>
+        <nav aria-label="Footer navigation" class="flex items-center gap-gutter-lg">
+          <a href="#rules" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-tile-press ease-tile-press">Rules</a>
+          <a href="#modes" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-tile-press ease-tile-press">Modes</a>
+          <a href="#faq" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-tile-press ease-tile-press">FAQ</a>
+          <a href="#about" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-tile-press ease-tile-press">About</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Side Settings Panel Backdrop -->
+  <div id="settings-backdrop" class="fixed inset-0 z-40 bg-light-scrim/30 dark:bg-dark-scrim/50 hidden" aria-hidden="true"></div>
+
+  <!-- Side Settings Panel (Game Settings, Volume & Dark Mode) -->
+  <aside id="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" class="fixed inset-y-0 right-0 z-50 w-80 sm:w-96 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-l border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl shadow-lg flex flex-col gap-gutter-xl overflow-y-auto hidden">
+    <div class="flex items-center justify-between gap-gutter-md">
+      <h2 id="settings-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Settings</h2>
+      <button id="settings-close" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close settings panel" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-tile-press ease-tile-press hover:bg-light-surface-container dark:hover:bg-dark-surface-container active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Game Settings Section -->
+    <div class="flex flex-col gap-gutter-md">
+      <span data-design-text-token="label-sm" class="font-display text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Game Settings</span>
+
+      <!-- Player Names -->
+      <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Player Names</span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-primary dark:text-dark-primary">Player X</span>
+            <input id="player-x-input" type="text" maxlength="16" placeholder="Player X" class="w-full rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-display text-label-sm text-light-secondary dark:text-dark-secondary">Player O</span>
+            <input id="player-o-input" type="text" maxlength="16" placeholder="Player O" class="w-full rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+          </label>
+        </div>
+      </div>
+
+      <!-- Bot Difficulty Selector -->
+      <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Bot Difficulty</span>
+          <span id="difficulty-status-label" data-design-text-token="label-sm" class="font-display text-label-sm text-light-primary dark:text-dark-primary">Tactical</span>
+        </div>
+        <div role="group" aria-label="Bot difficulty" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" data-difficulty="casual" aria-pressed="false" class="difficulty-btn px-gutter-sm py-gutter-xs rounded-full font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-tile-press">Casual</button>
+          <button type="button" data-difficulty="tactical" aria-pressed="true" class="difficulty-btn px-gutter-sm py-gutter-xs rounded-full font-body text-label-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm transition-colors duration-tile-press">Tactical</button>
+          <button type="button" data-difficulty="unbeatable" aria-pressed="false" class="difficulty-btn px-gutter-sm py-gutter-xs rounded-full font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-tile-press">Max</button>
+        </div>
+      </div>
+
+      <!-- Opening Move Selector -->
+      <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Opening Move</span>
+          <span id="starter-status-label" data-design-text-token="label-sm" class="font-display text-label-sm text-light-primary dark:text-dark-primary">Player X</span>
+        </div>
+        <div role="group" aria-label="Opening move" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" data-starter="X" aria-pressed="true" class="starter-btn px-gutter-sm py-gutter-xs rounded-full font-body text-label-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm transition-colors duration-tile-press">X</button>
+          <button type="button" data-starter="alt" aria-pressed="false" class="starter-btn px-gutter-sm py-gutter-xs rounded-full font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-tile-press">Alt</button>
+          <button type="button" data-starter="O" aria-pressed="false" class="starter-btn px-gutter-sm py-gutter-xs rounded-full font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-tile-press">O</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio & Display Section -->
+    <div class="flex flex-col gap-gutter-md">
+      <span data-design-text-token="label-sm" class="font-display text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Audio &amp; Display</span>
+
+      <!-- Volume Control Row -->
+      <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <svg id="volume-icon-on" viewBox="0 0 24 24" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="volume-icon-off" viewBox="0 0 24 24" class="w-5 h-5 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="22" y1="9" x2="16" y2="15"></line>
+            <line x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Sound</span>
+            <span id="volume-status-label" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">On</span>
+          </div>
+        </div>
+        <button id="volume-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound" class="relative inline-flex items-center w-12 h-6 p-1 rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-tile-press ease-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+          <span id="volume-thumb" class="inline-block w-4 h-4 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm transform translate-x-6 transition-transform duration-tile-press ease-tile-press"></span>
+        </button>
+      </div>
+
+      <!-- Dark Mode Control Row -->
+      <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <svg id="theme-icon-dark" viewBox="0 0 24 24" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-light" viewBox="0 0 24 24" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Dark Mode</span>
+            <span id="theme-status-label" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Off</span>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" class="relative inline-flex items-center w-12 h-6 p-1 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-colors duration-tile-press ease-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+          <span id="theme-thumb" class="inline-block w-4 h-4 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shadow-sm transform translate-x-0 transition-transform duration-tile-press ease-tile-press"></span>
+        </button>
+      </div>
+
+      <!-- Animations Control Row -->
+      <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Animations</span>
+            <span id="anim-status-label" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">On</span>
+          </div>
+        </div>
+        <button id="anim-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle mark and win animations" class="relative inline-flex items-center w-12 h-6 p-1 rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-tile-press ease-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+          <span id="anim-thumb" class="inline-block w-4 h-4 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm transform translate-x-6 transition-transform duration-tile-press ease-tile-press"></span>
+        </button>
+      </div>
+
+      <!-- Theme Colour Selector -->
+      <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Theme Colour</span>
+          <span id="accent-status-label" data-design-text-token="label-sm" class="font-display text-label-sm text-light-primary dark:text-dark-primary">Slate</span>
+        </div>
+        <div role="group" aria-label="Theme colour" class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <button type="button" data-accent-option="slate" aria-label="Slate theme" aria-pressed="true" class="accent-btn w-10 h-10 rounded-full inline-flex items-center justify-center swatch-slate ring-2 ring-offset-2 ring-light-primary dark:ring-dark-primary ring-offset-light-surface-container-low dark:ring-offset-dark-surface-container-low transition-transform duration-tile-press ease-tile-press hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <svg class="accent-tick w-5 h-5 text-light-on-primary dark:text-dark-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+          <button type="button" data-accent-option="cobalt" aria-label="Cobalt theme" aria-pressed="false" class="accent-btn w-10 h-10 rounded-full inline-flex items-center justify-center swatch-cobalt ring-1 ring-light-outline-variant dark:ring-dark-outline-variant transition-transform duration-tile-press ease-tile-press hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <svg class="accent-tick hidden w-5 h-5 text-light-on-primary dark:text-dark-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+          <button type="button" data-accent-option="emerald" aria-label="Mint theme" aria-pressed="false" class="accent-btn w-10 h-10 rounded-full inline-flex items-center justify-center swatch-emerald ring-1 ring-light-outline-variant dark:ring-dark-outline-variant transition-transform duration-tile-press ease-tile-press hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <svg class="accent-tick hidden w-5 h-5 text-light-on-primary dark:text-dark-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+          <button type="button" data-accent-option="violet" aria-label="Violet theme" aria-pressed="false" class="accent-btn w-10 h-10 rounded-full inline-flex items-center justify-center swatch-violet ring-1 ring-light-outline-variant dark:ring-dark-outline-variant transition-transform duration-tile-press ease-tile-press hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <svg class="accent-tick hidden w-5 h-5 text-light-on-primary dark:text-dark-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reset Defaults Button -->
+    <button id="reset-defaults-btn" type="button" data-design-text-token="label-lg" class="mt-auto w-full px-gutter-lg py-gutter-md rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container active:scale-95 transition-all duration-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+      Reset Defaults
+    </button>
+  </aside>
+
+  <script>
+    (function () {
+      const WIN_COMBOS = [
+        { cells: [0, 1, 2], coords: [24, 48, 276, 48] },
+        { cells: [3, 4, 5], coords: [24, 150, 276, 150] },
+        { cells: [6, 7, 8], coords: [24, 252, 276, 252] },
+        { cells: [0, 3, 6], coords: [48, 24, 48, 276] },
+        { cells: [1, 4, 7], coords: [150, 24, 150, 276] },
+        { cells: [2, 5, 8], coords: [252, 24, 252, 276] },
+        { cells: [0, 4, 8], coords: [28, 28, 272, 272] },
+        { cells: [2, 4, 6], coords: [272, 28, 28, 272] }
+      ];
+
+      let boardState = Array(9).fill(null);
+      let currentPlayer = 'X';
+      let gameActive = true;
+      let mode = 'pvp'; // 'pvp' or 'bot'
+      let botDifficulty = 'tactical'; // 'casual' | 'tactical' | 'unbeatable'
+      let openingRule = 'X'; // 'X' | 'alt' | 'O'
+      let roundStarter = 'X';
+      let isMuted = false;
+      let isDark = false;
+      let animEnabled = true;
+      let accentTheme = 'slate'; // 'slate' | 'cobalt' | 'emerald' | 'violet'
+      let playerNames = { X: 'Player X', O: 'Player O' };
+      let scores = { X: 0, O: 0, draw: 0 };
+      let botTimeout = null;
+      let audioCtx = null;
+
+      const playerXInput = document.getElementById('player-x-input');
+      const playerOInput = document.getElementById('player-o-input');
+      const difficultyBtns = Array.from(document.querySelectorAll('.difficulty-btn'));
+      const difficultyStatusLabel = document.getElementById('difficulty-status-label');
+      const starterBtns = Array.from(document.querySelectorAll('.starter-btn'));
+      const starterStatusLabel = document.getElementById('starter-status-label');
+      const animToggle = document.getElementById('anim-toggle');
+      const animStatusLabel = document.getElementById('anim-status-label');
+      const animThumb = document.getElementById('anim-thumb');
+      const accentBtns = Array.from(document.querySelectorAll('.accent-btn'));
+      const accentStatusLabel = document.getElementById('accent-status-label');
+      const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
+
+      const cells = Array.from(document.querySelectorAll('.board-cell'));
+      const scoreXEl = document.getElementById('score-x');
+      const scoreOEl = document.getElementById('score-o');
+      const scoreDrawEl = document.getElementById('score-draw');
+      const scoreCardX = document.getElementById('score-card-x');
+      const scoreCardO = document.getElementById('score-card-o');
+      const statusText = document.getElementById('status-text');
+      const statusDot = document.getElementById('status-dot');
+      const winOverlay = document.getElementById('win-overlay');
+      const winLine = document.getElementById('win-line');
+      const volumeToggle = document.getElementById('volume-toggle');
+      const volumeIconOn = document.getElementById('volume-icon-on');
+      const volumeIconOff = document.getElementById('volume-icon-off');
+      const volumeStatusLabel = document.getElementById('volume-status-label');
+      const volumeThumb = document.getElementById('volume-thumb');
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIconDark = document.getElementById('theme-icon-dark');
+      const themeIconLight = document.getElementById('theme-icon-light');
+      const themeStatusLabel = document.getElementById('theme-status-label');
+      const themeThumb = document.getElementById('theme-thumb');
+      const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+      const settingsToggle = document.getElementById('settings-toggle');
+      const settingsPanel = document.getElementById('settings-panel');
+      const settingsBackdrop = document.getElementById('settings-backdrop');
+      const settingsClose = document.getElementById('settings-close');
+      const modePvpBtn = document.getElementById('mode-pvp');
+      const modeBotBtn = document.getElementById('mode-bot');
+      const modeOnlineBtn = document.getElementById('mode-online');
+      const onlineRoomPanel = document.getElementById('online-room-panel');
+      const onlineLobbyView = document.getElementById('online-lobby-view');
+      const onlineConnectedView = document.getElementById('online-connected-view');
+      const onlineCreateBtn = document.getElementById('online-create-btn');
+      const onlineHostBox = document.getElementById('online-host-box');
+      const onlineRoomCodeDisplay = document.getElementById('online-room-code-display');
+      const onlineCopyBtn = document.getElementById('online-copy-btn');
+      const onlineJoinInput = document.getElementById('online-join-input');
+      const onlineJoinBtn = document.getElementById('online-join-btn');
+      const onlineStatusMsg = document.getElementById('online-status-msg');
+      const onlineConnectedLabel = document.getElementById('online-connected-label');
+      const onlineLeaveBtn = document.getElementById('online-leave-btn');
+      const newRoundBtn = document.getElementById('new-round-btn');
+      const resetScoresBtn = document.getElementById('reset-scores-btn');
+      const rematchPrompt = document.getElementById('rematch-prompt');
+      const rematchHeadline = document.getElementById('rematch-headline');
+      const rematchSubtext = document.getElementById('rematch-subtext');
+      const rematchBtn = document.getElementById('rematch-btn');
+
+      let peerInstance = null;
+      let peerConn = null;
+      let bcChannel = null;
+      let onlineRoomCode = '';
+      let myOnlineRole = null; // 'X' (host) | 'O' (guest) | null
+      let onlineConnected = false;
+
+      // Web Audio API minimal synthesized sound effects
+      function playTone(type) {
+        if (isMuted) return;
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          if (type === 'X' || type === 'O') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(type === 'X' ? 520 : 390, now);
+            osc.frequency.exponentialRampToValueAtTime(type === 'X' ? 660 : 480, now + 0.08);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.12);
+          } else if (type === 'win') {
+            [523.25, 659.25, 783.99].forEach((freq, idx) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+              gain.gain.setValueAtTime(0.09, now + idx * 0.07);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.25);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + idx * 0.07);
+              osc.stop(now + idx * 0.07 + 0.26);
+            });
+          } else if (type === 'draw') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.linearRampToValueAtTime(260, now + 0.18);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.21);
+          }
+        } catch (e) {
+          // Ignore audio errors in restricted environments
+        }
+      }
+
+      function createMarkSVG(player) {
+        if (player === 'X') {
+          return `
+            <svg viewBox="0 0 100 100" class="w-12 h-12 sm:w-14 sm:h-14 text-light-primary dark:text-dark-primary" aria-hidden="true">
+              <line x1="24" y1="24" x2="76" y2="76" stroke="currentColor" stroke-width="11" stroke-linecap="round" class="mark-x-line-1" />
+              <line x1="76" y1="24" x2="24" y2="76" stroke="currentColor" stroke-width="11" stroke-linecap="round" class="mark-x-line-2" />
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 100 100" class="w-12 h-12 sm:w-14 sm:h-14 text-light-secondary dark:text-dark-secondary" aria-hidden="true">
+            <circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" class="mark-o-circle" />
+          </svg>
+        `;
+      }
+
+      function getPlayerName(player) {
+        if (player === 'O' && mode === 'bot') return 'Bot (O)';
+        return playerNames[player] || (player === 'X' ? 'Player X' : 'Player O');
+      }
+
+      function updateScoreLabels() {
+        const nameX = getPlayerName('X');
+        const nameO = getPlayerName('O');
+        scoreCardX.setAttribute('aria-label', `${nameX} score`);
+        scoreCardX.setAttribute('title', nameX);
+        scoreCardO.setAttribute('aria-label', `${nameO} score`);
+        scoreCardO.setAttribute('title', nameO);
+      }
+
+      function updateTurnUI() {
+        updateScoreLabels();
+        if (!gameActive) return;
+        const isX = currentPlayer === 'X';
+        if (mode === 'online') {
+          if (!onlineConnected) {
+            statusText.textContent = 'Waiting for Friend';
+          } else if (currentPlayer === myOnlineRole) {
+            statusText.textContent = `Your Turn (${myOnlineRole})`;
+          } else {
+            statusText.textContent = `${getPlayerName(currentPlayer)}'s Turn`;
+          }
+        } else {
+          statusText.textContent = isX
+            ? `${getPlayerName('X')}'s Turn`
+            : (mode === 'bot' ? 'Bot (O) Thinking...' : `${getPlayerName('O')}'s Turn`);
+        }
+
+        statusDot.className = isX
+          ? 'w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary'
+          : 'w-2.5 h-2.5 rounded-full bg-light-secondary dark:bg-dark-secondary';
+
+        scoreCardX.className = isX
+          ? 'inline-flex items-center gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-primary dark:border-dark-primary rounded-full px-gutter-sm py-gutter-xs transition-colors duration-tile-press ease-tile-press'
+          : 'inline-flex items-center gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-gutter-sm py-gutter-xs transition-colors duration-tile-press ease-tile-press';
+
+        scoreCardO.className = !isX
+          ? 'inline-flex items-center gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-secondary dark:border-dark-secondary rounded-full px-gutter-sm py-gutter-xs transition-colors duration-tile-press ease-tile-press'
+          : 'inline-flex items-center gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-full px-gutter-sm py-gutter-xs transition-colors duration-tile-press ease-tile-press';
+      }
+
+      function checkResult() {
+        for (const combo of WIN_COMBOS) {
+          const [a, b, c] = combo.cells;
+          if (boardState[a] && boardState[a] === boardState[b] && boardState[a] === boardState[c]) {
+            return { winner: boardState[a], combo };
+          }
+        }
+        if (boardState.every(Boolean)) {
+          return { winner: 'draw', combo: null };
+        }
+        return null;
+      }
+
+      function handleOutcome(result) {
+        gameActive = false;
+        if (result.winner === 'draw') {
+          scores.draw += 1;
+          scoreDrawEl.textContent = scores.draw;
+          statusText.textContent = 'Draw Game';
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-light-outline dark:bg-dark-outline';
+          playTone('draw');
+        } else {
+          const winner = result.winner;
+          scores[winner] += 1;
+          if (winner === 'X') {
+            scoreXEl.textContent = scores.X;
+            statusText.textContent = `${getPlayerName('X')} Wins`;
+            statusDot.className = 'w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary';
+            winOverlay.classList.remove('text-light-secondary', 'dark:text-dark-secondary');
+            winOverlay.classList.add('text-light-primary', 'dark:text-dark-primary');
+          } else {
+            scoreOEl.textContent = scores.O;
+            statusText.textContent = `${getPlayerName('O')} Wins`;
+            statusDot.className = 'w-2.5 h-2.5 rounded-full bg-light-secondary dark:bg-dark-secondary';
+            winOverlay.classList.remove('text-light-primary', 'dark:text-dark-primary');
+            winOverlay.classList.add('text-light-secondary', 'dark:text-dark-secondary');
+          }
+
+          result.combo.cells.forEach((idx) => {
+            cells[idx].classList.add('bg-light-surface-container', 'dark:bg-dark-surface-container', 'cell-win-pop');
+          });
+
+          const [x1, y1, x2, y2] = result.combo.coords;
+          winLine.setAttribute('x1', x1);
+          winLine.setAttribute('y1', y1);
+          winLine.setAttribute('x2', x2);
+          winLine.setAttribute('y2', y2);
+          winOverlay.classList.remove('hidden');
+          playTone('win');
+          rematchHeadline.textContent = `${getPlayerName(winner)} Wins!`;
+          rematchSubtext.textContent = mode === 'online' ? 'Challenge your friend to another round?' : 'Ready for another round?';
+        }
+        if (result.winner === 'draw') {
+          rematchHeadline.textContent = 'Draw Game';
+          rematchSubtext.textContent = 'Evenly matched—play again?';
+        }
+        rematchPrompt.classList.remove('hidden');
+      }
+
+      function makeMove(idx, fromRemote = false) {
+        if (!gameActive || boardState[idx]) return;
+        if (mode === 'online' && !fromRemote) {
+          if (!onlineConnected || currentPlayer !== myOnlineRole) return;
+          sendOnlineMessage({ type: 'move', idx });
+        }
+
+        boardState[idx] = currentPlayer;
+        const cell = cells[idx];
+        cell.innerHTML = createMarkSVG(currentPlayer);
+        const row = Math.floor(idx / 3) + 1;
+        const col = (idx % 3) + 1;
+        cell.setAttribute('aria-label', `Row ${row}, Column ${col}, ${currentPlayer}`);
+        playTone(currentPlayer);
+
+        const result = checkResult();
+        if (result) {
+          handleOutcome(result);
+          return;
+        }
+
+        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+        updateTurnUI();
+
+        if (mode === 'bot' && currentPlayer === 'O' && gameActive) {
+          botTimeout = setTimeout(botMove, 380);
+        }
+      }
+
+      function minimax(board, depth, isMaximizing) {
+        for (const combo of WIN_COMBOS) {
+          const [a, b, c] = combo.cells;
+          if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+            return board[a] === 'O' ? 10 - depth : depth - 10;
+          }
+        }
+        if (board.every(Boolean)) return 0;
+
+        if (isMaximizing) {
+          let best = -Infinity;
+          for (let i = 0; i < 9; i++) {
+            if (!board[i]) {
+              board[i] = 'O';
+              best = Math.max(best, minimax(board, depth + 1, false));
+              board[i] = null;
+            }
+          }
+          return best;
+        } else {
+          let best = Infinity;
+          for (let i = 0; i < 9; i++) {
+            if (!board[i]) {
+              board[i] = 'X';
+              best = Math.min(best, minimax(board, depth + 1, true));
+              board[i] = null;
+            }
+          }
+          return best;
+        }
+      }
+
+      function botMove() {
+        if (!gameActive) return;
+        const empty = boardState.map((v, i) => (v ? null : i)).filter((v) => v !== null);
+        if (empty.length === 0) return;
+
+        if (botDifficulty === 'unbeatable') {
+          let bestScore = -Infinity;
+          let bestIdx = empty[0];
+          for (const i of empty) {
+            boardState[i] = 'O';
+            const score = minimax(boardState, 0, false);
+            boardState[i] = null;
+            if (score > bestScore) {
+              bestScore = score;
+              bestIdx = i;
+            }
+          }
+          makeMove(bestIdx);
+          return;
+        }
+
+        if (botDifficulty === 'tactical' || Math.random() < 0.45) {
+          // 1. Win if possible
+          for (const i of empty) {
+            boardState[i] = 'O';
+            if (checkResult()?.winner === 'O') {
+              boardState[i] = null;
+              makeMove(i);
+              return;
+            }
+            boardState[i] = null;
+          }
+          // 2. Block X
+          for (const i of empty) {
+            boardState[i] = 'X';
+            if (checkResult()?.winner === 'X') {
+              boardState[i] = null;
+              makeMove(i);
+              return;
+            }
+            boardState[i] = null;
+          }
+        }
+
+        if (botDifficulty === 'tactical' && !boardState[4]) {
+          makeMove(4);
+          return;
+        }
+        makeMove(empty[Math.floor(Math.random() * empty.length)]);
+      }
+
+      function sendOnlineMessage(payload) {
+        if (peerConn && peerConn.open) {
+          try { peerConn.send(payload); } catch (e) {}
+        }
+        if (bcChannel) {
+          try { bcChannel.postMessage(payload); } catch (e) {}
+        }
+      }
+
+      function updateOnlinePanelUI() {
+        const isOnline = mode === 'online';
+        onlineRoomPanel.classList.toggle('hidden', !isOnline);
+        if (!isOnline) return;
+        onlineLobbyView.classList.toggle('hidden', onlineConnected);
+        onlineConnectedView.classList.toggle('hidden', !onlineConnected);
+        if (onlineConnected) {
+          onlineConnectedLabel.textContent = `Connected · You are ${myOnlineRole} (${onlineRoomCode})`;
+        }
+      }
+
+      function handleOnlineMessage(data) {
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'hello') {
+          if (myOnlineRole === 'X' && data.name) {
+            playerNames.O = data.name;
+          } else if (myOnlineRole === 'O' && data.name) {
+            playerNames.X = data.name;
+          }
+          if (!onlineConnected) {
+            onlineConnected = true;
+            updateOnlinePanelUI();
+            resetAllScores(true);
+            sendOnlineMessage({
+              type: 'hello',
+              name: myOnlineRole === 'X' ? playerNames.X : playerNames.O
+            });
+          }
+          updateTurnUI();
+        } else if (data.type === 'move' && typeof data.idx === 'number') {
+          makeMove(data.idx, true);
+        } else if (data.type === 'new_round') {
+          startNewRound(true);
+        } else if (data.type === 'reset_scores') {
+          resetAllScores(true);
+        } else if (data.type === 'leave') {
+          onlineConnected = false;
+          onlineStatusMsg.textContent = 'Friend left the room.';
+          updateOnlinePanelUI();
+          updateTurnUI();
+        }
+      }
+
+      function cleanupOnline(notifyPeer = false) {
+        if (notifyPeer && onlineConnected) {
+          sendOnlineMessage({ type: 'leave' });
+        }
+        if (peerConn) {
+          try { peerConn.close(); } catch (e) {}
+          peerConn = null;
+        }
+        if (peerInstance) {
+          try { peerInstance.destroy(); } catch (e) {}
+          peerInstance = null;
+        }
+        if (bcChannel) {
+          try { bcChannel.close(); } catch (e) {}
+          bcChannel = null;
+        }
+        onlineConnected = false;
+        myOnlineRole = null;
+        onlineRoomCode = '';
+        onlineHostBox.classList.add('hidden');
+        onlineStatusMsg.textContent = 'Create a room and share the code or link with a friend.';
+        updateOnlinePanelUI();
+      }
+
+      function generateRoomCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = 'SG-';
+        for (let i = 0; i < 4; i++) {
+          code += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return code;
+      }
+
+      function setupBroadcastFallback(code, role) {
+        if (typeof BroadcastChannel === 'undefined') return;
+        bcChannel = new BroadcastChannel(`slategrid-${code}`);
+        bcChannel.onmessage = (ev) => handleOnlineMessage(ev.data);
+        if (role === 'O') {
+          bcChannel.postMessage({ type: 'hello', name: playerNames.O });
+        }
+      }
+
+      function createOnlineRoom() {
+        cleanupOnline(false);
+        const code = generateRoomCode();
+        onlineRoomCode = code;
+        myOnlineRole = 'X';
+        onlineRoomCodeDisplay.textContent = code;
+        onlineHostBox.classList.remove('hidden');
+        onlineStatusMsg.textContent = 'Waiting for friend to join…';
+        setupBroadcastFallback(code, 'X');
+
+        if (typeof window.Peer !== 'undefined') {
+          try {
+            peerInstance = new window.Peer(`slategrid-${code}`);
+            peerInstance.on('connection', (conn) => {
+              peerConn = conn;
+              conn.on('open', () => {
+                onlineConnected = true;
+                updateOnlinePanelUI();
+                resetAllScores(true);
+                sendOnlineMessage({ type: 'hello', name: playerNames.X });
+              });
+              conn.on('data', handleOnlineMessage);
+              conn.on('close', () => {
+                onlineConnected = false;
+                onlineStatusMsg.textContent = 'Friend disconnected.';
+                updateOnlinePanelUI();
+                updateTurnUI();
+              });
+            });
+            peerInstance.on('error', () => {
+              onlineStatusMsg.textContent = 'Room ready (same-browser tabs or retry online).';
+            });
+          } catch (e) {
+            onlineStatusMsg.textContent = 'Room ready for local tab sync.';
+          }
+        }
+        updateTurnUI();
+      }
+
+      function joinOnlineRoom(rawCode) {
+        const normalized = (rawCode || '').trim().toUpperCase();
+        if (!normalized) {
+          onlineStatusMsg.textContent = 'Please enter a valid room code.';
+          return;
+        }
+        cleanupOnline(false);
+        onlineRoomCode = normalized.startsWith('SG-') ? normalized : `SG-${normalized}`;
+        myOnlineRole = 'O';
+        onlineStatusMsg.textContent = `Connecting to ${onlineRoomCode}…`;
+        setupBroadcastFallback(onlineRoomCode, 'O');
+
+        if (typeof window.Peer !== 'undefined') {
+          try {
+            peerInstance = new window.Peer();
+            peerInstance.on('open', () => {
+              const conn = peerInstance.connect(`slategrid-${onlineRoomCode}`);
+              peerConn = conn;
+              conn.on('open', () => {
+                onlineConnected = true;
+                updateOnlinePanelUI();
+                resetAllScores(true);
+                sendOnlineMessage({ type: 'hello', name: playerNames.O });
+              });
+              conn.on('data', handleOnlineMessage);
+              conn.on('close', () => {
+                onlineConnected = false;
+                onlineStatusMsg.textContent = 'Disconnected from host.';
+                updateOnlinePanelUI();
+                updateTurnUI();
+              });
+            });
+            peerInstance.on('error', () => {
+              onlineStatusMsg.textContent = `Could not find room ${onlineRoomCode}. Check the code and try again.`;
+            });
+          } catch (e) {
+            onlineStatusMsg.textContent = 'Unable to connect online.';
+          }
+        }
+        updateTurnUI();
+      }
+
+      function startNewRound(fromRemote = false) {
+        if (botTimeout) {
+          clearTimeout(botTimeout);
+          botTimeout = null;
+        }
+        if (mode === 'online' && !fromRemote && onlineConnected) {
+          sendOnlineMessage({ type: 'new_round' });
+        }
+        boardState = Array(9).fill(null);
+        if (openingRule === 'alt') {
+          roundStarter = roundStarter === 'X' ? 'O' : 'X';
+          currentPlayer = roundStarter;
+        } else {
+          roundStarter = openingRule;
+          currentPlayer = openingRule;
+        }
+        gameActive = true;
+        winOverlay.classList.add('hidden');
+        rematchPrompt.classList.add('hidden');
+        cells.forEach((cell, idx) => {
+          cell.innerHTML = '';
+          cell.classList.remove('bg-light-surface-container', 'dark:bg-dark-surface-container', 'cell-win-pop');
+          const row = Math.floor(idx / 3) + 1;
+          const col = (idx % 3) + 1;
+          cell.setAttribute('aria-label', `Row ${row}, Column ${col}, empty`);
+        });
+        updateTurnUI();
+
+        if (mode === 'bot' && currentPlayer === 'O' && gameActive) {
+          botTimeout = setTimeout(botMove, 380);
+        }
+      }
+
+      function resetAllScores(fromRemote = false) {
+        if (mode === 'online' && !fromRemote && onlineConnected) {
+          sendOnlineMessage({ type: 'reset_scores' });
+        }
+        scores = { X: 0, O: 0, draw: 0 };
+        scoreXEl.textContent = '0';
+        scoreOEl.textContent = '0';
+        scoreDrawEl.textContent = '0';
+        startNewRound(true);
+      }
+
+      function setMode(nextMode) {
+        if (mode === nextMode) return;
+        if (mode === 'online' && nextMode !== 'online') {
+          cleanupOnline(true);
+        }
+        mode = nextMode;
+        applyModeUI();
+        resetAllScores(true);
+      }
+
+      cells.forEach((cell) => {
+        cell.addEventListener('click', () => {
+          if (mode === 'bot' && currentPlayer === 'O') return;
+          if (mode === 'online' && (!onlineConnected || currentPlayer !== myOnlineRole)) return;
+          const idx = Number(cell.getAttribute('data-index'));
+          makeMove(idx);
+        });
+      });
+
+      function setSettingsOpen(isOpen) {
+        settingsPanel.classList.toggle('hidden', !isOpen);
+        settingsBackdrop.classList.toggle('hidden', !isOpen);
+        settingsToggle.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      mobileMenuToggle.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.contains('hidden');
+        mobileNav.classList.toggle('hidden', !isOpen);
+        mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuIconOpen.classList.toggle('hidden', isOpen);
+        menuIconClose.classList.toggle('hidden', !isOpen);
+      });
+
+      settingsToggle.addEventListener('click', () => setSettingsOpen(true));
+      settingsClose.addEventListener('click', () => setSettingsOpen(false));
+      settingsBackdrop.addEventListener('click', () => setSettingsOpen(false));
+
+      const STORAGE_KEY = 'slate_grid_settings_v1';
+
+      function savePreferences() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            mode,
+            botDifficulty,
+            openingRule,
+            isMuted,
+            isDark,
+            animEnabled,
+            accentTheme,
+            playerNames
+          }));
+        } catch (e) {
+          // Ignore storage errors in restricted environments
+        }
+      }
+
+      function applyVolumeUI() {
+        const isOn = !isMuted;
+        volumeToggle.setAttribute('aria-checked', String(isOn));
+        volumeIconOn.classList.toggle('hidden', isMuted);
+        volumeIconOff.classList.toggle('hidden', !isMuted);
+        volumeStatusLabel.textContent = isOn ? 'On' : 'Muted';
+        volumeToggle.className = isOn
+          ? 'relative inline-flex items-center w-12 h-6 p-1 rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-tile-press ease-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0'
+          : 'relative inline-flex items-center w-12 h-6 p-1 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-colors duration-tile-press ease-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0';
+        volumeThumb.className = isOn
+          ? 'inline-block w-4 h-4 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm transform translate-x-6 transition-transform duration-tile-press ease-tile-press'
+          : 'inline-block w-4 h-4 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shadow-sm transform translate-x-0 transition-transform duration-tile-press ease-tile-press';
+      }
+
+      function applyThemeUI() {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeToggle.setAttribute('aria-checked', String(isDark));
+        themeIconDark.classList.toggle('hidden', isDark);
+        themeIconLight.classList.toggle('hidden', !isDark);
+        themeStatusLabel.textContent = isDark ? 'On' : 'Off';
+        themeToggle.className = isDark
+          ? 'relative inline-flex items-center w-12 h-6 p-1 rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-tile-press ease-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0'
+          : 'relative inline-flex items-center w-12 h-6 p-1 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-colors duration-tile-press ease-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0';
+        themeThumb.className = isDark
+          ? 'inline-block w-4 h-4 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm transform translate-x-6 transition-transform duration-tile-press ease-tile-press'
+          : 'inline-block w-4 h-4 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shadow-sm transform translate-x-0 transition-transform duration-tile-press ease-tile-press';
+      }
+
+      const segActive = 'px-gutter-sm py-gutter-xs rounded-full font-body text-label-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm transition-colors duration-tile-press';
+      const segInactive = 'px-gutter-sm py-gutter-xs rounded-full font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-tile-press';
+
+      function applyDifficultyUI() {
+        const labels = { casual: 'Casual', tactical: 'Tactical', unbeatable: 'Unbeatable' };
+        difficultyStatusLabel.textContent = labels[botDifficulty] || 'Tactical';
+        difficultyBtns.forEach((b) => {
+          const active = b.getAttribute('data-difficulty') === botDifficulty;
+          b.setAttribute('aria-pressed', String(active));
+          b.className = `difficulty-btn ${active ? segActive : segInactive}`;
+        });
+      }
+
+      function applyStarterUI() {
+        const labels = { X: 'Player X', alt: 'Alternate', O: 'Player O' };
+        starterStatusLabel.textContent = labels[openingRule] || 'Player X';
+        starterBtns.forEach((b) => {
+          const active = b.getAttribute('data-starter') === openingRule;
+          b.setAttribute('aria-pressed', String(active));
+          b.className = `starter-btn ${active ? segActive : segInactive}`;
+        });
+      }
+
+      function applyAnimUI() {
+        document.documentElement.classList.toggle('no-animations', !animEnabled);
+        animToggle.setAttribute('aria-checked', String(animEnabled));
+        animStatusLabel.textContent = animEnabled ? 'On' : 'Off';
+        animToggle.className = animEnabled
+          ? 'relative inline-flex items-center w-12 h-6 p-1 rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-tile-press ease-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0'
+          : 'relative inline-flex items-center w-12 h-6 p-1 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-colors duration-tile-press ease-tile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0';
+        animThumb.className = animEnabled
+          ? 'inline-block w-4 h-4 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm transform translate-x-6 transition-transform duration-tile-press ease-tile-press'
+          : 'inline-block w-4 h-4 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shadow-sm transform translate-x-0 transition-transform duration-tile-press ease-tile-press';
+      }
+
+      function applyModeUI() {
+        const isPvp = mode === 'pvp';
+        const isBot = mode === 'bot';
+        const isOnline = mode === 'online';
+        modePvpBtn.setAttribute('aria-pressed', String(isPvp));
+        modeBotBtn.setAttribute('aria-pressed', String(isBot));
+        modeOnlineBtn.setAttribute('aria-pressed', String(isOnline));
+        scoreCardO.setAttribute('aria-label', isBot ? 'Bot (O) score' : 'Player O score');
+        const activeBtnClass = 'inline-flex items-center justify-center w-8 h-7 rounded-full transition-colors duration-tile-press ease-tile-press bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+        const inactiveBtnClass = 'inline-flex items-center justify-center w-8 h-7 rounded-full transition-colors duration-tile-press ease-tile-press text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+        modePvpBtn.className = isPvp ? activeBtnClass : inactiveBtnClass;
+        modeBotBtn.className = isBot ? activeBtnClass : inactiveBtnClass;
+        modeOnlineBtn.className = isOnline ? activeBtnClass : inactiveBtnClass;
+        updateOnlinePanelUI();
+      }
+
+      function applyAccentUI() {
+        const labels = {
+          slate: 'Slate',
+          cobalt: 'Cobalt',
+          emerald: 'Mint',
+          violet: 'Violet',
+        };
+        if (accentTheme === 'slate') {
+          document.documentElement.removeAttribute('data-accent');
+        } else {
+          document.documentElement.setAttribute('data-accent', accentTheme);
+        }
+        accentStatusLabel.textContent = labels[accentTheme] || 'Slate';
+        const baseBtnClass = 'accent-btn w-10 h-10 rounded-full inline-flex items-center justify-center transition-transform duration-tile-press ease-tile-press hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+        const activeRingClass = 'ring-2 ring-offset-2 ring-light-primary dark:ring-dark-primary ring-offset-light-surface-container-low dark:ring-offset-dark-surface-container-low';
+        const inactiveRingClass = 'ring-1 ring-light-outline-variant dark:ring-dark-outline-variant';
+        accentBtns.forEach((btn) => {
+          const opt = btn.getAttribute('data-accent-option');
+          const isMatch = opt === accentTheme;
+          btn.setAttribute('aria-pressed', String(isMatch));
+          btn.className = `${baseBtnClass} swatch-${opt} ${isMatch ? activeRingClass : inactiveRingClass}`;
+          const tick = btn.querySelector('.accent-tick');
+          if (tick) {
+            tick.classList.toggle('hidden', !isMatch);
+          }
+        });
+      }
+
+      function loadPreferences() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved.mode === 'pvp' || saved.mode === 'bot') mode = saved.mode;
+          if (['casual', 'tactical', 'unbeatable'].includes(saved.botDifficulty)) botDifficulty = saved.botDifficulty;
+          if (['X', 'alt', 'O'].includes(saved.openingRule)) openingRule = saved.openingRule;
+          if (typeof saved.isMuted === 'boolean') isMuted = saved.isMuted;
+          if (typeof saved.isDark === 'boolean') isDark = saved.isDark;
+          if (typeof saved.animEnabled === 'boolean') animEnabled = saved.animEnabled;
+          if (['slate', 'cobalt', 'emerald', 'violet'].includes(saved.accentTheme)) accentTheme = saved.accentTheme;
+          if (saved.playerNames && typeof saved.playerNames === 'object') {
+            if (typeof saved.playerNames.X === 'string' && saved.playerNames.X.trim()) {
+              playerNames.X = saved.playerNames.X.trim();
+              if (playerNames.X !== 'Player X') playerXInput.value = playerNames.X;
+            }
+            if (typeof saved.playerNames.O === 'string' && saved.playerNames.O.trim()) {
+              playerNames.O = saved.playerNames.O.trim();
+              if (playerNames.O !== 'Player O') playerOInput.value = playerNames.O;
+            }
+          }
+          applyModeUI();
+          applyDifficultyUI();
+          applyStarterUI();
+          applyVolumeUI();
+          applyThemeUI();
+          applyAnimUI();
+          applyAccentUI();
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      volumeToggle.addEventListener('click', () => {
+        isMuted = !isMuted;
+        applyVolumeUI();
+        savePreferences();
+      });
+
+      themeToggle.addEventListener('click', () => {
+        isDark = !isDark;
+        applyThemeUI();
+        savePreferences();
+      });
+
+      difficultyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          botDifficulty = btn.getAttribute('data-difficulty');
+          applyDifficultyUI();
+          savePreferences();
+        });
+      });
+
+      starterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openingRule = btn.getAttribute('data-starter');
+          applyStarterUI();
+          savePreferences();
+          startNewRound();
+        });
+      });
+
+      animToggle.addEventListener('click', () => {
+        animEnabled = !animEnabled;
+        applyAnimUI();
+        savePreferences();
+      });
+
+      accentBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          accentTheme = btn.getAttribute('data-accent-option');
+          applyAccentUI();
+          savePreferences();
+        });
+      });
+
+      resetDefaultsBtn.addEventListener('click', () => {
+        playerNames = { X: 'Player X', O: 'Player O' };
+        playerXInput.value = '';
+        playerOInput.value = '';
+        botDifficulty = 'tactical';
+        openingRule = 'X';
+        mode = 'pvp';
+        isMuted = false;
+        isDark = false;
+        animEnabled = true;
+        accentTheme = 'slate';
+        applyModeUI();
+        applyDifficultyUI();
+        applyStarterUI();
+        applyVolumeUI();
+        applyThemeUI();
+        applyAnimUI();
+        applyAccentUI();
+        savePreferences();
+        resetAllScores();
+      });
+
+      playerXInput.addEventListener('input', () => {
+        playerNames.X = playerXInput.value.trim() || 'Player X';
+        updateTurnUI();
+        savePreferences();
+      });
+
+      playerOInput.addEventListener('input', () => {
+        playerNames.O = playerOInput.value.trim() || 'Player O';
+        updateTurnUI();
+        savePreferences();
+      });
+
+      modePvpBtn.addEventListener('click', () => {
+        setMode('pvp');
+        savePreferences();
+      });
+      modeBotBtn.addEventListener('click', () => {
+        setMode('bot');
+        savePreferences();
+      });
+      modeOnlineBtn.addEventListener('click', () => {
+        setMode('online');
+      });
+
+      onlineCreateBtn.addEventListener('click', createOnlineRoom);
+      onlineJoinBtn.addEventListener('click', () => joinOnlineRoom(onlineJoinInput.value));
+      onlineJoinInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          joinOnlineRoom(onlineJoinInput.value);
+        }
+      });
+      onlineCopyBtn.addEventListener('click', () => {
+        if (!onlineRoomCode) return;
+        const base = window.location.href.split('?')[0];
+        const shareText = window.location.protocol.startsWith('http')
+          ? `${base}?room=${onlineRoomCode}`
+          : onlineRoomCode;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText).then(() => {
+            onlineCopyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              onlineCopyBtn.textContent = 'Copy Link';
+            }, 1600);
+          }).catch(() => {});
+        }
+      });
+      onlineLeaveBtn.addEventListener('click', () => cleanupOnline(true));
+
+      newRoundBtn.addEventListener('click', () => startNewRound(false));
+      rematchBtn.addEventListener('click', () => startNewRound(false));
+      resetScoresBtn.addEventListener('click', () => resetAllScores(false));
+
+      // Keyboard shortcuts: 1-9 for cells, Arrow keys for grid navigation, R for new round, Escape to close drawers
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!settingsPanel.classList.contains('hidden')) {
+            setSettingsOpen(false);
+          }
+          if (!mobileNav.classList.contains('hidden')) {
+            mobileNav.classList.add('hidden');
+            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+            menuIconOpen.classList.remove('hidden');
+            menuIconClose.classList.add('hidden');
+          }
+          return;
+        }
+
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (e.key >= '1' && e.key <= '9') {
+          const idx = Number(e.key) - 1;
+          if (mode === 'bot' && currentPlayer === 'O') return;
+          if (mode === 'online' && (!onlineConnected || currentPlayer !== myOnlineRole)) return;
+          makeMove(idx);
+          return;
+        }
+
+        if (e.key === 'r' || e.key === 'R') {
+          startNewRound(false);
+          return;
+        }
+
+        const activeCellIdx = cells.indexOf(document.activeElement);
+        if (activeCellIdx !== -1 && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+          e.preventDefault();
+          const row = Math.floor(activeCellIdx / 3);
+          const col = activeCellIdx % 3;
+          let nextRow = row;
+          let nextCol = col;
+          if (e.key === 'ArrowUp') nextRow = (row + 2) % 3;
+          if (e.key === 'ArrowDown') nextRow = (row + 1) % 3;
+          if (e.key === 'ArrowLeft') nextCol = (col + 2) % 3;
+          if (e.key === 'ArrowRight') nextCol = (col + 1) % 3;
+          cells[nextRow * 3 + nextCol].focus();
+        }
+      });
+
+      loadPreferences();
+      startNewRound(true);
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const roomParam = params.get('room');
+        if (roomParam) {
+          setMode('online');
+          onlineJoinInput.value = roomParam.toUpperCase();
+          joinOnlineRoom(roomParam);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,324 @@
+/**
+ * @fileoverview Page skeleton and responsive layout rules inside `@layer layout`.
+ * Covers the sticky header, mobile drawer, centered Unified Game Card,
+ * Game Guide grid, FAQ stack, footer, and slide-over Settings drawer.
+ */
+
+@layer layout {
+  .app-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: auto;
+    margin-right: 0;
+    display: flex;
+    flex-direction: column;
+    transition: margin-right var(--duration-drawer) var(--ease-drawer);
+  }
+
+  /* ── Header ────────────────────────────────────────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    width: 100%;
+    background-color: var(--color-surface-container-lowest);
+    border-bottom: 1px solid var(--color-outline-variant);
+    transition:
+      background-color var(--duration-tile-press) var(--ease-tile-press),
+      border-color var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .site-header__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    height: var(--header-height);
+    padding: 0 var(--space-page-margin);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .header-nav {
+    display: none;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--color-outline-variant);
+    background-color: var(--color-surface-container-lowest);
+    padding: var(--space-md) var(--space-page-margin);
+  }
+
+  .mobile-nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  /* ── Main Content ──────────────────────────────────────────────────────── */
+  .main-content {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(12px, 2.2dvh, 24px) var(--space-page-margin) var(--space-section);
+    gap: var(--space-section);
+  }
+
+  /* ── Unified Game Card ─────────────────────────────────────────────────── */
+  .game-card {
+    width: 100%;
+    max-width: var(--card-max-width);
+    background-color: var(--color-surface-container-lowest);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-xl);
+    padding: clamp(12px, 2.2dvh, 20px) clamp(14px, 3vw, 24px);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px, 1.8dvh, 18px);
+    transition:
+      background-color var(--duration-tile-press) var(--ease-tile-press),
+      border-color var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .game-card__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    flex-wrap: nowrap;
+  }
+
+  .game-card__status-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .game-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+  }
+
+  /* ── Content Sections (Rules, Modes, FAQ) ──────────────────────────────── */
+  .content-section {
+    width: 100%;
+    max-width: var(--content-max-width);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    scroll-margin-top: calc(var(--header-height) + var(--space-lg));
+  }
+
+  .content-section--faq {
+    gap: var(--space-lg);
+  }
+
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    text-align: center;
+  }
+
+  .section-header__desc {
+    max-width: 36rem;
+    margin: 0 auto;
+    color: var(--color-on-surface-variant);
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  /* ── Footer ────────────────────────────────────────────────────────────── */
+  .site-footer {
+    width: 100%;
+    background-color: var(--color-surface-container-lowest);
+    border-top: 1px solid var(--color-outline-variant);
+    transition:
+      background-color var(--duration-tile-press) var(--ease-tile-press),
+      border-color var(--duration-tile-press) var(--ease-tile-press);
+  }
+
+  .site-footer__inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-page-margin);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .footer-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-lg);
+  }
+
+  /* ── Slide-Over Settings Drawer ────────────────────────────────────────── */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-backdrop);
+    background-color: var(--color-scrim);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-drawer) var(--ease-drawer),
+      visibility 0s linear var(--duration-drawer);
+  }
+
+  .drawer-backdrop[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--duration-drawer) var(--ease-drawer),
+      visibility 0s linear 0s;
+  }
+
+  .settings-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: var(--z-drawer);
+    width: min(320px, 100vw);
+    height: 100vh;
+    height: 100dvh;
+    background-color: var(--color-surface-container-lowest);
+    border-left: 1px solid var(--color-outline-variant);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    will-change: transform;
+    transition:
+      transform var(--duration-drawer) var(--ease-drawer),
+      visibility 0s linear var(--duration-drawer);
+  }
+
+  .settings-drawer[data-open="true"] {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      transform var(--duration-drawer) var(--ease-drawer),
+      visibility 0s linear 0s;
+  }
+
+  .settings-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  .settings-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .settings-names-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .settings-toggles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+
+  /* ── Responsive Breakpoints ────────────────────────────────────────────── */
+  @media (min-width: 640px) {
+    .site-header__inner,
+    .site-footer__inner {
+      padding-inline: var(--space-xl);
+    }
+
+    .main-content {
+      padding: clamp(12px, 2.2dvh, 24px) var(--space-xl) var(--space-section);
+    }
+
+    .site-footer__inner {
+      flex-direction: row;
+    }
+
+    .settings-drawer {
+      width: 320px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .header-nav {
+      display: flex;
+    }
+
+    .mobile-menu-trigger,
+    .mobile-nav {
+      display: none !important;
+    }
+
+    .guide-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Full-height push sidebar on desktop: shifts the page left without backdrop dimming */
+    :root[data-settings-open="true"] .app-shell {
+      margin-right: 320px;
+    }
+
+    :root[data-settings-open="true"] .drawer-backdrop {
+      display: none !important;
+    }
+
+    .settings-drawer {
+      box-shadow: none;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .game-card__topbar {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .settings-names-grid,
+    .settings-toggles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

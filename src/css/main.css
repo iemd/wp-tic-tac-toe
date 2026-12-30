@@ -1,0 +1,15 @@
+/**
+ * @fileoverview Single CSS entry point for Slate Grid.
+ * Declares the cascade layer order once and imports all modular stylesheets.
+ * Each imported file defines its own top-level `@layer <name>` block, so
+ * plain `@import` statements are used here to avoid nested layers.
+ */
+
+@layer tokens, reset, base, layout, components, animations;
+
+@import url('./tokens.css');
+@import url('./reset.css');
+@import url('./base.css');
+@import url('./layout.css');
+@import url('./components.css');
+@import url('./animations.css');
