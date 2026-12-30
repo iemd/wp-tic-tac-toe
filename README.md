@@ -3,4 +3,4 @@ Minimal, accessible 3×3 Tic Tac Toe with 2-Player, Bot AI, and multi-tab online
 ## Tech Stack
 - **Frontend:** HTML, CSS, JS
 - **Backend:** PHP
-- **Database** MySQL
+- **Database:** MySQL
